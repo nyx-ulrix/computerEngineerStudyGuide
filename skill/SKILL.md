@@ -7,7 +7,7 @@ description: Turn a folder of lecture notes and tutorials (PDF, slides) into a s
 
 Builds a one-file HTML study game from a course folder, the way Neuron Quest was built for CEG2003 (Lectures 3–10, Tutorials 7–10). Everything the owner asked for over that build is folded in below, so the first version already has it.
 
-Source and history: public repo nyx-ulrix/study-guide, cloned at `C:\Users\owner\Github\study-guide` (this skill folder is a junction to its `skill/`). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs or a game with an embedded syllabus to it; cropped screenshots that questions need are fine.
+Source and history: public repo nyx-ulrix/computerEngineerStudyGuide, cloned at `C:\Users\owner\Github\computerEngineerStudyGuide` (this skill folder is a junction to its `skill/`). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs or a game with an embedded syllabus to it; cropped screenshots that questions need are fine.
 
 Bundled files (this skill's folder):
 - `template/game-template.html`: the full Neuron Quest game with its syllabus text stripped. It keeps the 4 cropped screenshots its questions need (`FIG`). Reuse its **engine** and replace its **content**.
@@ -38,8 +38,11 @@ One tab per topic cluster, in course order, plus: 🏁 Start (what's covered and
 - **Practice with fresh numbers.** Generated questions, checked with a tolerance, "New question" and "Reveal answers (spoiler)" buttons.
 - **Worked solutions behind spoilers** (`<details>` closed by default), after the exercise, never before it.
 - **Every technical term** from the notes is in the Glossary (and a glossary drag game).
+- **Label anything not from the notes.** When a topic or question had to be written from the course outline or a textbook (lecture missing), show a visible "Not from your course notes: check it against your lectures" banner on it, and say in the module intro which parts are sourced.
 - **Exam quiz** covering every lecture and tutorial, with a hint per question (`QH`), filters, and a tally.
 - **Progress is saved**: answers typed, games solved, quiz results and the selected challenge survive a reload (`store(section, key, value)`, `markDone(el, id)` shows ✅ Done on finished items so the student can see what's left). Settings has Export / Import / Reset.
+- **Nothing overflows its container** at any window width (320 px phone up to wide desktop) or browser zoom: long words, code, tables, formulas and chips wrap or scroll inside their own box, never past it (owner rule, 2026-12-18).
+- **Everything is legible**: body text 16 px, secondary text at least 13–14 px with strong contrast on the dark background; run a taste audit on the finished UI (owner rule, 2026-12-18).
 
 ## 4. The AI tutor (Claude only)
 
@@ -62,7 +65,7 @@ Already in the template (`askAI`, `systemPrompt`, `snapshot`, chat panel):
 
 - Serve the course folder (`python -m http.server 8765 --bind 127.0.0.1 --directory "<course>"` via `.claude/launch.json`) and open it in the built-in browser. Add `?v=N` to the URL after edits; the browser caches hard.
 - Syntax: extract the biggest `<script>` and run `node --check` on it.
-- In the page: no console errors, no stray `null`/`undefined`/`NaN` text, `.katex-error` count 0, every drag game solvable, every typed exercise accepts its own correct answers, figures load, progress survives a reload. Clear `localStorage` after testing.
+- In the page: no console errors, no stray `null`/`undefined`/`NaN` text, `.katex-error` count 0, every drag game solvable, every typed exercise accepts its own correct answers, figures load, progress survives a reload. Check overflow at 320, 375, 768 and 1440 px wide: no element's content may be wider than its box (`scrollWidth > clientWidth` on a non-scrolling element) and nothing may extend past the viewport. Clear `localStorage` after testing.
 - Check only the levels you changed when iterating (owner rule: scoped checks).
 
 ## 7. Deploy (optional, only when asked)
@@ -81,3 +84,5 @@ Use the deploy-website skill to ask where. For the owner's Deployer instance the
 - SVG text doesn't wrap: put long captions in HTML under the SVG, and give SVGs a `max-width`.
 - Keep `BANK` and `QH` the same length, and give every saved exercise a unique id in `BADGES`/`tabOf`.
 - Course material may be internal: keep repos private and don't publish it as a public page.
+- When a build script splices extracted text into the HTML, pass the text through a function (`s.replace(re, () => text)`), never as the replacement string: `$'` or `$&` in lecture text inserts chunks of the page, and the syllabus spills onto the screen. Escape every `<` in a `text/plain` script (`<`) and decode it when reading.
+- Formula fields may hold mixed text and `$…$`, `&lt;`, or a `\$` (Excel `$A$1`): render them through the `$`-splitter, not straight into `katex.render`, and count `.katex-error` across every tab before shipping.

@@ -1,9 +1,10 @@
 # Study Guide project
 
-This repo is the source of the `lecture-study-game` Claude Code skill. `~/.claude/skills/lecture-study-game` is a junction to `skill/` here (made by `install.ps1`), so editing `skill/` changes the live skill immediately. Commit and push to keep GitHub (public: nyx-ulrix/study-guide) in sync.
+This repo is the source of the `lecture-study-game` Claude Code skill. `~/.claude/skills/lecture-study-game` is a junction to `skill/` here (made by `install.ps1`), so editing `skill/` changes the live skill immediately. Commit and push to keep GitHub (public: nyx-ulrix/computerEngineerStudyGuide) in sync.
 
 ## Rules for this repo
 
+- **Never commit or push anything under `syllabus/`** (owner rule, 2026-12-18): it holds the owner's course PDFs. It is gitignored and a local pre-commit hook blocks it; never `git add -f` it.
 - **Public repo. Never commit the school's files:** no PDFs/slides/handouts, and no game HTML with a filled `<script id="syllabus">` (the extracted PDF text). The template must keep `(filled by scripts/build_syllabus.py)`. Check before every commit: `git diff --cached --stat`.
 - **Screenshots that questions need are kept** (owner's call, 2026-12-02): cropped figures a question can't be answered without (e.g. `t8q4`, `l8-slide9`) stay embedded in the template's `FIG`. Only crops of the figure itself, never whole pages or decorative slides; every `FIG` key must be used by a `figure(...)`/`QFIG` call.
 - No secrets: no API keys, passwords, Deployer keys or project ids, no personal email.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Neuron Quest: CEG2003 study game</title>
 <style>
-:root{--bg:#0f1220;--panel:#171b2e;--panel2:#20264a;--line:#2f3760;--text:#e8ebff;--mute:#9aa3c7;--acc:#7c9cff;--acc2:#c58bff;--ok:#3ecf8e;--bad:#ff6b6b;--warn:#ffb84d}
+:root{--bg:#050505;--panel:#0e0e12;--panel2:#18181f;--line:#2c2c38;--text:#f3f3f7;--mute:#a0a0b0;--acc:#ff2e97;--acc2:#39ff88;--ok:#39ff88;--bad:#ff3b3b;--warn:#ffd23f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
 header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -20,8 +20,8 @@ nav button{white-space:nowrap;padding:3px 9px;font-size:13px}
 .xpchip{position:fixed;top:7px;right:10px;z-index:7;font-size:12px;font-weight:600;color:var(--warn);background:var(--bg);padding:2px 6px;border-radius:6px}
 /* ✅ Done tags on finished games */
 .card{position:relative}
-.donetag{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:var(--ok);background:#163a2c;border:1px solid var(--ok);border-radius:99px;padding:1px 10px}
-.card-done{border-color:#2c6b52}
+.donetag{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:var(--ok);background:#0a2b19;border:1px solid var(--ok);border-radius:99px;padding:1px 10px}
+.card-done{border-color:#1f7a4a}
 nav .done::after{content:" ✓";color:var(--ok)}
 main{max-width:1120px;margin:0 auto;padding:20px}
 [role=tabpanel]{display:none}[role=tabpanel].on{display:block}
@@ -31,51 +31,51 @@ p{margin:6px 0}.muted{color:var(--mute)}.small{font-size:13px}
 .ref{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--panel2);color:var(--acc);margin:0 4px 2px 0;border:1px solid var(--line)}
 button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
 button:hover{border-color:var(--acc)}
-button.primary{background:var(--acc);color:#0b0e1a;border-color:var(--acc);font-weight:600}
-input,select{font:inherit;color:var(--text);background:#0c0f1c;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+button.primary{background:var(--acc);color:#000000;border-color:var(--acc);font-weight:600}
+input,select{font:inherit;color:var(--text);background:#000000;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 input[type=number]{width:90px}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.g2{grid-template-columns:1fr}}
 .chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;margin:3px;font-size:14px;line-height:1.35;text-align:left}
-.mathbox{background:#0c0f1c;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.mathbox{background:#000000;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
 .texrow{margin:4px 0 10px}.tex-d{display:block;font-size:17px;overflow-x:auto}.tex .katex{color:#fff}
-.texsrc{display:block;font-size:11px;color:var(--mute);background:#080a14;border-radius:6px;padding:3px 6px;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.texsrc{display:block;font-size:11px;color:var(--mute);background:#000000;border-radius:6px;padding:3px 6px;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
 .textbl td{text-align:left;vertical-align:middle;min-width:150px}
 .fig{margin:10px 0}.fig img{max-width:100%;border-radius:8px;background:#fff;display:block}.fig figcaption{font-size:12px;color:var(--mute);margin-top:4px}
 .chipf{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--warn);margin-left:6px}
 .layer .chipf{margin:2px 0 0}
 .chip.picked{outline:2px dashed var(--warn)}
-.chip.ok{border-color:var(--ok);background:#163a2c}.chip.bad{border-color:var(--bad);background:#3d1a24}
+.chip.ok{border-color:var(--ok);background:#0a2b19}.chip.bad{border-color:var(--bad);background:#36140a}
 .ghost{position:fixed;pointer-events:none;z-index:100;opacity:.92;transform:rotate(-2deg) scale(1.04);box-shadow:0 10px 30px #000a;margin:0}
 .zone{min-height:54px;border:2px dashed var(--line);border-radius:12px;padding:6px;transition:border-color .15s,background .15s}
-.zone.hot{border-color:var(--acc);background:#7c9cff1a}
+.zone.hot{border-color:var(--acc);background:#ff2e971a}
 .zone.okz{border-color:var(--ok)}.zone.badz{border-color:var(--bad)}
-.pool{margin:8px 0;background:#0c0f1c}
+.pool{margin:8px 0;background:#000000}
 .bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .bin h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:600}
 .msg{min-height:1.5em;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
-.explain{background:#0c0f1c;border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin-top:8px}
-details{background:#0c0f1c;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+.explain{background:#000000;border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin-top:8px}
+details{background:#000000;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
 details summary{cursor:pointer;color:var(--acc);font-weight:600}
 table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}th{color:var(--mute);font-weight:600}
 code,pre,.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
-pre{background:#0c0f1c;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;margin:6px 0}
+pre{background:#000000;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;margin:6px 0}
 svg text{fill:var(--text);font-family:system-ui,sans-serif}
-.net{width:100%;height:auto;background:#0c0f1c;border-radius:10px;border:1px solid var(--line)}
+.net{width:100%;height:auto;background:#000000;border-radius:10px;border:1px solid var(--line)}
 .layers{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.layer{min-width:150px;flex:1;background:#0c0f1c}
+.layer{min-width:150px;flex:1;background:#000000}
 .layer b{display:block}.layer .row{margin:4px 0}
-.eq{background:#0c0f1c;border-radius:8px;padding:8px 12px;max-height:460px;overflow:auto}
+.eq{background:#000000;border-radius:8px;padding:8px 12px;max-height:460px;overflow:auto}
 .eq div{margin:2px 0;overflow-wrap:anywhere}
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
-.stat div{background:#0c0f1c;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.stat b{display:block;font-size:20px;color:var(--acc)}
+.stat div{background:#000000;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.stat b{display:block;font-size:20px;color:var(--acc)}
 .grid{display:grid;gap:2px;position:relative;width:max-content}
 .cell{display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:12px;user-select:none}
-.cell.padc{background:#2a2033;color:#8b7aa0}
+.cell.padc{background:#000;color:#5a5a6a;box-shadow:inset 0 0 0 1px #3a3a48}
 .cell.sel{outline:2px solid var(--warn)}
-.cell.ok{background:#163a2c}.cell.bad{background:#3d1a24}
-.win{position:absolute;border:3px solid var(--warn);border-radius:6px;background:#ffb84d22;pointer-events:none;transition:left .12s,top .12s}
+.cell.ok{background:#0a2b19}.cell.bad{background:#36140a}
+.win{position:absolute;border:3px solid var(--warn);border-radius:6px;background:#ffd23f22;pointer-events:none;transition:left .12s,top .12s}
 .gwrap{position:relative;touch-action:none;cursor:crosshair;display:inline-block}
 input.cellin{width:100%;height:100%;padding:0;text-align:center;font-size:12px;border-radius:4px}
 .reo{list-style:none;padding:0;margin:8px 0;max-width:560px}
@@ -84,9 +84,9 @@ input.cellin{width:100%;height:100%;padding:0;text-align:center;font-size:12px;b
 .reo li.ok{border-color:var(--ok)}.reo li.bad{border-color:var(--bad)}
 .grip{cursor:grab;touch-action:none;padding:2px 8px;font-size:16px;line-height:1}
 .qopt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px}
-.qopt.ok{border-color:var(--ok);background:#163a2c}.qopt.bad{border-color:var(--bad);background:#3d1a24}
+.qopt.ok{border-color:var(--ok);background:#0a2b19}.qopt.bad{border-color:var(--bad);background:#36140a}
 .fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
-.fcard{background:#0c0f1c;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fcard{background:#000000;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .fcard .f{font-size:16px;margin:4px 0;color:#fff}
 .fcard h4{margin:0;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
 .cov td{text-align:left}
@@ -95,14 +95,14 @@ input.cellin{width:100%;height:100%;padding:0;text-align:center;font-size:12px;b
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .handle{cursor:ns-resize}
 .bar{height:16px;background:var(--acc);border-radius:4px}
-.fb{margin:6px 0 0;padding-left:4px;list-style:none}.fb li{background:#0c0f1c;border-left:3px solid var(--bad);border-radius:6px;padding:6px 10px;margin:4px 0}
-.hintbox{background:#2b2410;border-left:3px solid var(--warn);border-radius:6px;padding:6px 10px;margin-top:6px}
-details.guide{background:#141a33;border:1px solid #3a4580;border-radius:14px;padding:10px 16px;margin:0 0 16px}
+.fb{margin:6px 0 0;padding-left:4px;list-style:none}.fb li{background:#000000;border-left:3px solid var(--bad);border-radius:6px;padding:6px 10px;margin:4px 0}
+.hintbox{background:#2a2406;border-left:3px solid var(--warn);border-radius:6px;padding:6px 10px;margin-top:6px}
+details.guide{background:#1a0a13;border:1px solid #6b1d45;border-radius:14px;padding:10px 16px;margin:0 0 16px}
 details.guide summary{font-size:15px}details.guide ul{margin:6px 0;padding-left:20px}details.guide li{margin:3px 0}
-.hints li{background:#2b2410;border-radius:6px;padding:4px 8px;margin:4px 0}
+.hints li{background:#2a2406;border-radius:6px;padding:4px 8px;margin:4px 0}
 .systbl td,.systbl th{font-size:13px}.systbl td:first-child{white-space:nowrap}
 .wtbls{display:flex;gap:14px;flex-wrap:wrap}.wtbls table td{font-family:ui-monospace,Consolas,monospace;font-size:12px}
-.aibtn{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--acc2);color:#160b26;font-weight:700;border:0;border-radius:99px;padding:10px 18px;box-shadow:0 8px 24px #0009}
+.aibtn{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--acc2);color:#000000;font-weight:700;border:0;border-radius:99px;padding:10px 18px;box-shadow:0 8px 24px #0009}
 /* AI tutor side sheet (same layout as the Badnotes Assistant) */
 .aisheet{position:fixed;top:8px;bottom:8px;right:8px;width:var(--ai-panel-w,420px);max-width:calc(100vw - 16px);z-index:61;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0009;display:flex;flex-direction:column;overflow:hidden}
 .aisheet[hidden]{display:none}
@@ -114,11 +114,11 @@ details.guide summary{font-size:15px}details.guide ul{margin:6px 0;padding-left:
 button.tiny{padding:2px 10px;font-size:13px}
 .ailog{flex:1;overflow:auto;padding:14px 14px 14px 18px;display:flex;flex-direction:column;gap:14px}
 .bub{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;animation:ai-rise .22s ease both}
-.bub.user{align-self:flex-end;max-width:88%;padding:10px 14px;border-radius:14px;background:#2a3566}
-.bub.assistant{align-self:stretch}.bub.err{color:#ffc2c2}
+.bub.user{align-self:flex-end;max-width:88%;padding:10px 14px;border-radius:14px;background:#3d0f28}
+.bub.assistant{align-self:stretch}.bub.err{color:#ffc2ad}
 @keyframes ai-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .ai-composer{display:flex;align-items:flex-end;gap:8px;padding:10px 12px;border-top:1.5px dashed var(--line)}
-.ai-composer textarea{flex:1;min-width:0;resize:none;overflow-y:auto;padding:9px 12px;font:inherit;font-size:15px;line-height:1.4;min-height:40px;max-height:200px;color:var(--text);background:#0c0f1c;border:1px solid var(--line);border-radius:10px}
+.ai-composer textarea{flex:1;min-width:0;resize:none;overflow-y:auto;padding:9px 12px;font:inherit;font-size:15px;line-height:1.4;min-height:40px;max-height:200px;color:var(--text);background:#000000;border:1px solid var(--line);border-radius:10px}
 .ai-composer .primary{height:40px}
 .ai-panel-resize{position:absolute;left:0;top:0;bottom:0;width:10px;z-index:5;cursor:col-resize;touch-action:none}
 .ai-panel-resize::after{content:'';position:absolute;left:3px;top:50%;width:4px;height:44px;transform:translateY(-50%);border-radius:2px;background:var(--line);opacity:.7;transition:opacity .15s,background .15s,height .15s}
@@ -129,9 +129,51 @@ table.mdt{border-collapse:collapse;margin:4px 0;white-space:normal;font-size:14p
 @media (max-width:760px){.aisheet{left:8px;width:auto}.ai-panel-resize{display:none}}
 @media (prefers-reduced-motion:reduce){.bub{animation:none}.ai-panel-resize::after{transition:none}}
 .bubact{margin-top:4px;display:flex;gap:6px;justify-content:flex-end;white-space:normal}.bub.assistant .bubact{justify-content:flex-start}.bubact button{padding:1px 8px;font-size:12px;opacity:.85}
-.aipanel textarea{width:100%;min-height:64px;resize:vertical;font:inherit;color:var(--text);background:#0c0f1c;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px}
+.aipanel textarea{width:100%;min-height:64px;resize:vertical;font:inherit;color:var(--text);background:#000000;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin-top:6px}
 main{padding-bottom:80px}
+nav{scroll-padding-inline:10px 160px}
+/* neon: pink = action, green = success/AI; glow only on what's active */
+nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 10px #ff2e9755}
+button.primary{box-shadow:0 0 14px #ff2e9766}button.primary:hover{box-shadow:0 0 20px #ff2e97aa}
+.aibtn{box-shadow:0 0 18px #39ff8866,0 8px 24px #0009}
+.card{border-color:#24242e}.card:hover{border-color:#3a3a48}
+h2{color:#fff;text-shadow:0 0 18px #ff2e9744}
+.donetag{box-shadow:0 0 8px #39ff8855}
+:focus-visible{outline-color:var(--acc2)}
 @media (prefers-reduced-motion:reduce){.reo li,.win,.zone,#toast{transition:none}}
+/* ---- nothing may overflow its container, at any width or zoom ---- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+main{width:100%;min-width:0}
+.card,.fcard,.zone,.bin,details,.explain,.hintbox,.tq,.qtext,.msg,.fb li,.bub{min-width:0;overflow-wrap:anywhere}
+.chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.qopt{white-space:normal;overflow-wrap:anywhere;height:auto}
+img,svg,video,canvas{max-width:100%;height:auto}
+pre{max-width:100%;white-space:pre-wrap}
+code{overflow-wrap:anywhere}
+.card table:not(.mdt),.qtext table,.explain table,details table:not(.mdt){display:block;max-width:100%;overflow-x:auto}
+table.mdt{table-layout:auto;display:block;max-width:100%;overflow-x:auto}table.mdt>tbody{display:table;width:100%}.mdt td,.mdt th{overflow-wrap:anywhere}
+.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{max-width:100%}
+.tex-d{max-width:100%}
+.bins{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.stat{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.reo{max-width:100%}.reo li{height:auto;min-height:42px;padding:6px 10px}.reo li span{min-width:0;overflow-wrap:anywhere}
+.row{min-width:0}.row>*{max-width:100%}
+input,select,textarea{max-width:100%}
+@media (max-width:560px){main{padding:12px 10px 80px}.card{padding:12px}details.guide{padding:10px 12px}h2{font-size:19px}.bins{grid-template-columns:1fr}}
+
+/* ---- legibility ---- */
+body{font-size:16px;line-height:1.6}
+.small{font-size:14px}.ref{font-size:13px}.muted{color:#b4b4c4}
+th{color:#c8c8d6}
+nav button{font-size:14px}
+.donetag{font-size:13px}
+.texsrc{font-size:12px}
+.concepts td:first-child{white-space:normal;min-width:7em}
+.systbl td:first-child{white-space:normal}
+.xpchip{box-shadow:-22px 0 14px -4px var(--bg)}
 </style>
 </head>
 <body>
@@ -312,18 +354,18 @@ function drawNet(net,o={}){
   const L=net.length,maxn=Math.max(...net.map(l=>l.n)),W=o.w||760,pitch=o.pitch||60,H=Math.max(190,maxn*pitch+(net.some(l=>l.bias)?90:60)),left=o.left||60,right=o.right||90;
   const X=l=>left+l*(W-left-right)/(L-1),top=net.some(l=>l.bias)?40:0,Y=(n,j)=>top+(H-top)/2+(j-(n-1)/2)*pitch;
   const edges=net.slice(1).reduce((a,l,i)=>a+l.n*net[i].n,0),showW=o.edge||(o.labels!==false&&edges<=24);
-  let s=`<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${o.aria||'Neural network diagram'}"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9aa3c7"/></marker></defs>`,lab='';
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${o.aria||'Neural network diagram'}"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#a0a0b0"/></marker></defs>`,lab='';
   for(let l=1;l<L;l++){const a=net[l-1],b=net[l];
-    for(let si=0;si<a.n;si++)for(let d=0;d<b.n;d++){const x1=X(l-1)+22,y1=Y(a.n,si),x2=X(l)-22,y2=Y(b.n,d);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.back?'#ff6b6b':'#4a5590'}" stroke-width="1.6" ${o.back?'stroke-dasharray="5 4"':''}/>`;
-      if(showW){const t=.18+.5*(d+.5)/b.n,tx=x1+(x2-x1)*t,ty=y1+(y2-y1)*t,txt=o.edge?o.edge(l,si,d):`w${l}${sub(si+1)}${b.n>1?','+sub(d+1):''}`;lab+=`<text x="${tx}" y="${ty-3}" font-size="11" text-anchor="middle" style="paint-order:stroke;stroke:#0c0f1c;stroke-width:4px">${txt}</text>`}}
-    if(b.bias){const bx=(X(l-1)+X(l))/2,by=22;for(let d=0;d<b.n;d++)s+=`<line x1="${bx}" y1="${by+12}" x2="${X(l)-20}" y2="${Y(b.n,d)}" stroke="#ffb84d" stroke-width="1.4" stroke-dasharray="3 3"/>`;
-      s+=`<g data-bias="${l}" tabindex="0" role="button" aria-label="Remove the bias of layer ${l+1}" style="cursor:pointer"><title>Click to remove this bias</title><rect x="${bx-16}" y="${by-12}" width="32" height="24" rx="6" fill="#3a2e10" stroke="#ffb84d"/><text x="${bx}" y="${by+5}" font-size="13" text-anchor="middle">b${L>2?sub(l):''}</text></g>`}}
+    for(let si=0;si<a.n;si++)for(let d=0;d<b.n;d++){const x1=X(l-1)+22,y1=Y(a.n,si),x2=X(l)-22,y2=Y(b.n,d);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.back?'#ff3b3b':'#44445a'}" stroke-width="1.6" ${o.back?'stroke-dasharray="5 4"':''}/>`;
+      if(showW){const t=.18+.5*(d+.5)/b.n,tx=x1+(x2-x1)*t,ty=y1+(y2-y1)*t,txt=o.edge?o.edge(l,si,d):`w${l}${sub(si+1)}${b.n>1?','+sub(d+1):''}`;lab+=`<text x="${tx}" y="${ty-3}" font-size="11" text-anchor="middle" style="paint-order:stroke;stroke:#000000;stroke-width:4px">${txt}</text>`}}
+    if(b.bias){const bx=(X(l-1)+X(l))/2,by=22;for(let d=0;d<b.n;d++)s+=`<line x1="${bx}" y1="${by+12}" x2="${X(l)-20}" y2="${Y(b.n,d)}" stroke="#ffd23f" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      s+=`<g data-bias="${l}" tabindex="0" role="button" aria-label="Remove the bias of layer ${l+1}" style="cursor:pointer"><title>Click to remove this bias</title><rect x="${bx-16}" y="${by-12}" width="32" height="24" rx="6" fill="#3a2e10" stroke="#ffd23f"/><text x="${bx}" y="${by+5}" font-size="13" text-anchor="middle">b${L>2?sub(l):''}</text></g>`}}
   let zc=0;
   net.forEach((ly,l)=>{for(let j=0;j<ly.n;j++){const cx=X(l),cy=Y(ly.n,j);
-    if(l===0){s+=`<circle cx="${cx}" cy="${cy}" r="20" fill="#1d3550" stroke="#7cc4ff" stroke-width="2"/><text x="${cx}" y="${cy+5}" font-size="13" text-anchor="middle">x${sub(j+1)}</text>`;if(o.node)lab+=`<text x="${cx-26}" y="${cy+5}" font-size="12" text-anchor="end">${o.node(0,j)}</text>`}
-    else{zc++;const sym=ly.act?ACTS[ly.act][1]:'φ';s+=`<circle cx="${cx}" cy="${cy}" r="22" fill="#2a2150" stroke="#c58bff" stroke-width="2"/><line x1="${cx}" y1="${cy-22}" x2="${cx}" y2="${cy+22}" stroke="#c58bff"/><text x="${cx-10}" y="${cy+5}" font-size="13" text-anchor="middle">Σ</text><text x="${cx+11}" y="${cy+5}" font-size="${sym.length>1?10:13}" text-anchor="middle">${sym}</text><text x="${cx}" y="${cy+37}" font-size="11" text-anchor="middle" fill="#9aa3c7">z${sub(zc)}</text>`;
-      if(l===L-1){s+=`<line x1="${cx+23}" y1="${cy}" x2="${cx+50}" y2="${cy}" stroke="#9aa3c7" stroke-width="1.6" marker-end="url(#arr)"/><text x="${cx+56}" y="${cy+5}" font-size="14">${o.node?o.node(l,j):'ŷ'+(ly.n>1?sub(j+1):'')}</text>`}}}});
-  net.forEach((ly,l)=>{s+=`<text x="${X(l)}" y="${H-6}" font-size="11" text-anchor="middle" fill="#9aa3c7">${layerName(l,L)}</text>`});
+    if(l===0){s+=`<circle cx="${cx}" cy="${cy}" r="20" fill="#2a0c1d" stroke="#ff7ac0" stroke-width="2"/><text x="${cx}" y="${cy+5}" font-size="13" text-anchor="middle">x${sub(j+1)}</text>`;if(o.node)lab+=`<text x="${cx-26}" y="${cy+5}" font-size="12" text-anchor="end">${o.node(0,j)}</text>`}
+    else{zc++;const sym=ly.act?ACTS[ly.act][1]:'φ';s+=`<circle cx="${cx}" cy="${cy}" r="22" fill="#0b2a19" stroke="#39ff88" stroke-width="2"/><line x1="${cx}" y1="${cy-22}" x2="${cx}" y2="${cy+22}" stroke="#39ff88"/><text x="${cx-10}" y="${cy+5}" font-size="13" text-anchor="middle">Σ</text><text x="${cx+11}" y="${cy+5}" font-size="${sym.length>1?10:13}" text-anchor="middle">${sym}</text><text x="${cx}" y="${cy+37}" font-size="11" text-anchor="middle" fill="#a0a0b0">z${sub(zc)}</text>`;
+      if(l===L-1){s+=`<line x1="${cx+23}" y1="${cy}" x2="${cx+50}" y2="${cy}" stroke="#a0a0b0" stroke-width="1.6" marker-end="url(#arr)"/><text x="${cx+56}" y="${cy+5}" font-size="14">${o.node?o.node(l,j):'ŷ'+(ly.n>1?sub(j+1):'')}</text>`}}}});
+  net.forEach((ly,l)=>{s+=`<text x="${X(l)}" y="${H-6}" font-size="11" text-anchor="middle" fill="#a0a0b0">${layerName(l,L)}</text>`});
   return s+lab+'</svg>';
 }
 function netEquations(net){
@@ -479,7 +521,7 @@ P_('types').append(
     zone(z,d=>dropOn(l,d),z.firstChild.textContent);return z}),
    h('button',{style:'align-self:center;min-width:110px',onclick:()=>{if(net.length<7){net.splice(net.length-1,0,{n:2,act:null,bias:false});render()}}},'＋ Add hidden layer'));
   svgBox.innerHTML=drawNet(net,{labels:showW.checked});
-  if(!svgBox._bias){svgBox._bias=1; // click (or Enter on) the orange b in the diagram to remove that bias
+  if(!svgBox._bias){svgBox._bias=1; // click (or Enter on) the yellow b in the diagram to remove that bias
    const rm=g=>{const l=+g.dataset.bias;if(net[l]){net[l].bias=false;toast('Bias removed');render()}};
    svgBox.addEventListener('click',e=>{const g=e.target.closest('[data-bias]');if(g)rm(g)});
    svgBox.addEventListener('keydown',e=>{const g=e.target.closest('[data-bias]');if(g&&(e.key==='Enter'||e.key===' '||e.key==='Delete')){e.preventDefault();rm(g)}})}
@@ -559,11 +601,11 @@ const tex=(src,display=true)=>{const el=h('span',{class:display?'tex tex-d':'tex
   const T=TEX[cur];mathBox.replaceChildren(texBlock('Formula',T[1]),texBlock('Derivative',T[2]),texBlock('Range',T[3]));
   if(!f){box.innerHTML='';sm.hidden=false;drawSm();return}sm.hidden=true;
   const W=520,H=260,sx=x=>40+(x+5)*44,sy=y=>130-y*45,path=fn=>{let s='';for(let i=0;i<=200;i++){const x=-5+i/20,y=clamp(fn(x),-2.6,2.6);s+=(i?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1)}return s};
-  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${ACTS[cur][0]} and its derivative"><line x1="40" y1="130" x2="480" y2="130" stroke="#4a5590"/><line x1="260" y1="10" x2="260" y2="250" stroke="#4a5590"/>
-   ${[-2,-1,1,2].map(v=>`<text x="250" y="${sy(v)+4}" font-size="10" text-anchor="end" fill="#9aa3c7">${v}</text><line x1="255" x2="265" y1="${sy(v)}" y2="${sy(v)}" stroke="#4a5590"/>`).join('')}
-   ${[-4,-2,2,4].map(v=>`<text x="${sx(v)}" y="145" font-size="10" text-anchor="middle" fill="#9aa3c7">${v}</text>`).join('')}
-   <path d="${path(d)}" fill="none" stroke="#ff6b6b" stroke-width="2" stroke-dasharray="6 4"/><path d="${path(f)}" fill="none" stroke="#7c9cff" stroke-width="3"/>
-   <text x="50" y="22" font-size="12" fill="#7c9cff">— f(z)</text><text x="50" y="38" font-size="12" fill="#ff6b6b">- - f′(z)</text></svg>`}
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${ACTS[cur][0]} and its derivative"><line x1="40" y1="130" x2="480" y2="130" stroke="#44445a"/><line x1="260" y1="10" x2="260" y2="250" stroke="#44445a"/>
+   ${[-2,-1,1,2].map(v=>`<text x="250" y="${sy(v)+4}" font-size="10" text-anchor="end" fill="#a0a0b0">${v}</text><line x1="255" x2="265" y1="${sy(v)}" y2="${sy(v)}" stroke="#44445a"/>`).join('')}
+   ${[-4,-2,2,4].map(v=>`<text x="${sx(v)}" y="145" font-size="10" text-anchor="middle" fill="#a0a0b0">${v}</text>`).join('')}
+   <path d="${path(d)}" fill="none" stroke="#ff3b3b" stroke-width="2" stroke-dasharray="6 4"/><path d="${path(f)}" fill="none" stroke="#ff2e97" stroke-width="3"/>
+   <text x="50" y="22" font-size="12" fill="#ff2e97">— f(z)</text><text x="50" y="38" font-size="12" fill="#ff3b3b">- - f′(z)</text></svg>`}
  const zs=[1,2,0.5],smIn=zs.map((v,i)=>h('input',{type:'range',min:-3,max:3,step:.1,value:v,'aria-label':'z'+(i+1),oninput:drawSm}));
  sm.append(h('p',{},'Move the three neuron outputs z₁, z₂, z₃: softmax turns them into class probabilities.'),...smIn.map((s,i)=>h('div',{class:'row'},h('span',{class:'mono'},'z'+sub(i+1)),s,h('span',{class:'mono',id:'smv'+i}),h('div',{style:'flex:1'},h('div',{class:'bar',id:'smb'+i})))));
  function drawSm(){const z=smIn.map(s=>+s.value),e=z.map(Math.exp),t=e.reduce((a,b)=>a+b);z.forEach((v,i)=>{$('#smv'+i).textContent=`z=${v.toFixed(1)} → p=${(e[i]/t).toFixed(3)}`;$('#smb'+i).style.width=(e[i]/t*100)+'%'})}
@@ -589,28 +631,28 @@ const tex=(src,display=true)=>{const el=h('span',{class:display?'tex tex-d':'tex
 (function(){
  const st={x:[1,0,1,0.5],w:[0.5,-0.3,0.8,0.1],y:1,lr:0.1,step:0,k:0};
  const diag=h('div'),tbl=h('div'),steps=h('ol'),ctl=h('div',{class:'row'}),graphBox=h('div'),curves=h('div',{class:'g2'}),wPick=h('div',{class:'row',role:'group','aria-label':'Weight to plot'});
- // a chain of boxes: forward arrows (blue, label above) and backward arrows (red, derivative labels below); o.y adds a ground-truth box feeding the last one
+ // a chain of boxes: forward arrows (pink, label above) and backward arrows (red, derivative labels below); o.y adds a ground-truth box feeding the last one
  function chainSvg(nodes,links,o){const G=140,X=nodes.map((_,i)=>70+i*G),Y=62,W=70+(nodes.length+(o.y?1:0)-1)*G+70,H=Y+48+14*Math.max(1,...links.map(l=>(l.bot||[]).length))+4;
-  const box=(x,t,v,hl)=>`<rect x="${x-55}" y="${Y-26}" width="110" height="52" rx="10" fill="#161b33" stroke="${hl?'#ffd166':'#4a5590'}" stroke-width="${hl?3:2}"/><text x="${x}" y="${Y-6}" text-anchor="middle" font-size="14" fill="#fff">${t}</text><text x="${x}" y="${Y+14}" text-anchor="middle" font-size="11" fill="#9aa3c7">${v??''}</text>`;
-  let s=`<defs>${[['F','#7c9cff'],['B','#ff6b6b']].map(([k,c])=>`<marker id="${o.id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
+  const box=(x,t,v,hl)=>`<rect x="${x-55}" y="${Y-26}" width="110" height="52" rx="10" fill="#0e0e12" stroke="${hl?'#ffd23f':'#44445a'}" stroke-width="${hl?3:2}"/><text x="${x}" y="${Y-6}" text-anchor="middle" font-size="14" fill="#fff">${t}</text><text x="${x}" y="${Y+14}" text-anchor="middle" font-size="11" fill="#a0a0b0">${v??''}</text>`;
+  let s=`<defs>${[['F','#ff2e97'],['B','#ff3b3b']].map(([k,c])=>`<marker id="${o.id}${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`).join('')}</defs>`;
   nodes.forEach((d,i)=>s+=box(X[i],d.t,d.v,d.hl));
   links.forEach((l,i)=>{const a=X[i]+56,b=X[i+1]-56,m=(a+b)/2;
-   s+=`<text x="${m}" y="${Y-34}" text-anchor="middle" font-size="11" fill="#7c9cff">${l.top??''}</text><line x1="${a}" y1="${Y-9}" x2="${b-1}" y2="${Y-9}" stroke="#7c9cff" stroke-width="2" marker-end="url(#${o.id}F)"/>`
-    +`<line x1="${b}" y1="${Y+9}" x2="${a+1}" y2="${Y+9}" stroke="#ff6b6b" stroke-opacity="${l.on===false?.3:1}" stroke-width="${l.hl?3:2}" stroke-dasharray="5 3" marker-end="url(#${o.id}B)"/>`
-    +(l.bot||[]).map((t,j)=>`<text x="${m}" y="${Y+48+j*14}" text-anchor="middle" font-size="11" fill="${j?'#ffb3b3':'#ff6b6b'}">${t}</text>`).join('')});
-  if(o.y){const x=X.at(-1)+G;s+=box(x,'y',o.y==='y'?'ground truth':o.y)+`<text x="${x-G/2}" y="${Y-34}" text-anchor="middle" font-size="11" fill="#9aa3c7">target</text><line x1="${x-56}" y1="${Y}" x2="${X.at(-1)+57}" y2="${Y}" stroke="#9aa3c7" stroke-width="2" marker-end="url(#${o.id}F)"/>`}
+   s+=`<text x="${m}" y="${Y-34}" text-anchor="middle" font-size="11" fill="#ff2e97">${l.top??''}</text><line x1="${a}" y1="${Y-9}" x2="${b-1}" y2="${Y-9}" stroke="#ff2e97" stroke-width="2" marker-end="url(#${o.id}F)"/>`
+    +`<line x1="${b}" y1="${Y+9}" x2="${a+1}" y2="${Y+9}" stroke="#ff3b3b" stroke-opacity="${l.on===false?.3:1}" stroke-width="${l.hl?3:2}" stroke-dasharray="5 3" marker-end="url(#${o.id}B)"/>`
+    +(l.bot||[]).map((t,j)=>`<text x="${m}" y="${Y+48+j*14}" text-anchor="middle" font-size="11" fill="${j?'#ffc2ad':'#ff3b3b'}">${t}</text>`).join('')});
+  if(o.y){const x=X.at(-1)+G;s+=box(x,'y',o.y==='y'?'ground truth':o.y)+`<text x="${x-G/2}" y="${Y-34}" text-anchor="middle" font-size="11" fill="#a0a0b0">target</text><line x1="${x-56}" y1="${Y}" x2="${X.at(-1)+57}" y2="${Y}" stroke="#a0a0b0" stroke-width="2" marker-end="url(#${o.id}F)"/>`}
   return `<svg viewBox="0 0 ${W} ${H}" class="net" style="max-width:${W+60}px" role="img" aria-label="${o.aria}">${s}</svg>`}
  // small x–y plot with optional point + tangent (pt = [x, y, slope]) and a direction arrow
  function plot(o){const W=300,H=190,L=34,R=10,T=12,B=28,sx=x=>L+(x-o.x0)/(o.x1-o.x0)*(W-L-R),sy=y=>T+(o.y1-y)/(o.y1-o.y0)*(H-T-B),
    path=f=>{let s='';for(let i=0;i<=120;i++){const x=o.x0+(o.x1-o.x0)*i/120,y=clamp(f(x),o.y0,o.y1);s+=(i?'L':'M')+sx(x).toFixed(1)+','+sy(y).toFixed(1)}return s};
-  let g=`<line x1="${L}" y1="${sy(o.y0)}" x2="${W-R}" y2="${sy(o.y0)}" stroke="#4a5590"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#4a5590"/>`
-   +`<text x="${W-R}" y="${H-4}" font-size="11" text-anchor="end" fill="#9aa3c7">${o.xl}</text><text x="${L+4}" y="${T+8}" font-size="11" fill="#9aa3c7">${o.yl}</text>`
-   +[o.x0,(o.x0+o.x1)/2,o.x1].map(x=>`<text x="${sx(x)}" y="${H-B+13}" font-size="10" text-anchor="middle" fill="#9aa3c7">${fmt(x,2)}</text>`).join('')
-   +[o.y0,o.y1].map(y=>`<text x="${L-4}" y="${sy(y)+3}" font-size="10" text-anchor="end" fill="#9aa3c7">${fmt(y,2)}</text>`).join('')
+  let g=`<line x1="${L}" y1="${sy(o.y0)}" x2="${W-R}" y2="${sy(o.y0)}" stroke="#44445a"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#44445a"/>`
+   +`<text x="${W-R}" y="${H-4}" font-size="11" text-anchor="end" fill="#a0a0b0">${o.xl}</text><text x="${L+4}" y="${T+8}" font-size="11" fill="#a0a0b0">${o.yl}</text>`
+   +[o.x0,(o.x0+o.x1)/2,o.x1].map(x=>`<text x="${sx(x)}" y="${H-B+13}" font-size="10" text-anchor="middle" fill="#a0a0b0">${fmt(x,2)}</text>`).join('')
+   +[o.y0,o.y1].map(y=>`<text x="${L-4}" y="${sy(y)+3}" font-size="10" text-anchor="end" fill="#a0a0b0">${fmt(y,2)}</text>`).join('')
    +o.fns.map(([f,col,dash])=>`<path d="${path(f)}" fill="none" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`).join('');
-  if(o.pt){const [px,py,m]=o.pt,d=(o.x1-o.x0)*.18;g+=`<g clip-path="url(#${o.id}c)"><line x1="${sx(px-d)}" y1="${sy(py-m*d)}" x2="${sx(px+d)}" y2="${sy(py+m*d)}" stroke="#ffd166" stroke-width="2"/><circle cx="${sx(px)}" cy="${sy(py)}" r="5" fill="#ffd166"/></g>`;
-   if(o.arrow)g+=`<line x1="${sx(px)}" y1="${sy(py)-12}" x2="${sx(px)+o.arrow*44}" y2="${sy(py)-12}" stroke="#4ade80" stroke-width="2.5" marker-end="url(#${o.id}a)"/>`}
-  return `<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${o.aria}"><defs><clipPath id="${o.id}c"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath><marker id="${o.id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#4ade80"/></marker></defs>${g}</svg>`}
+  if(o.pt){const [px,py,m]=o.pt,d=(o.x1-o.x0)*.18;g+=`<g clip-path="url(#${o.id}c)"><line x1="${sx(px-d)}" y1="${sy(py-m*d)}" x2="${sx(px+d)}" y2="${sy(py+m*d)}" stroke="#ffd23f" stroke-width="2"/><circle cx="${sx(px)}" cy="${sy(py)}" r="5" fill="#ffd23f"/></g>`;
+   if(o.arrow)g+=`<line x1="${sx(px)}" y1="${sy(py)-12}" x2="${sx(px)+o.arrow*44}" y2="${sy(py)-12}" stroke="#39ff88" stroke-width="2.5" marker-end="url(#${o.id}a)"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" class="net" role="img" aria-label="${o.aria}"><defs><clipPath id="${o.id}c"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath><marker id="${o.id}a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#39ff88"/></marker></defs>${g}</svg>`}
  function comp(){const z=st.x.reduce((a,x,i)=>a+x*st.w[i],0),yh=sig(z),L=(yh-st.y)**2,dL=2*(yh-st.y),dy=yh*(1-yh),g=st.x.map(x=>dL*dy*x),w2=st.w.map((w,i)=>w-st.lr*g[i]),z2=st.x.reduce((a,x,i)=>a+x*w2[i],0),yh2=sig(z2);return{z,yh,L,dL,dy,g,w2,z2,yh2,L2:(yh2-st.y)**2}}
  function render(){const c=comp(),n=st.x.length,show=k=>st.step>=k;
   diag.innerHTML=drawNet([{n},{n:1,act:'sigmoid'}],{w:640,left:110,right:150,edge:(l,s)=>`w${sub(s+1)}=${fmt(show(8)?c.w2[s]:st.w[s],5)}`,node:(l,j)=>l===0?`x${sub(j+1)}=${st.x[j]}`:(show(2)?`ŷ=${fmt(c.yh,4)}`:'ŷ'),back:show(4)&&!show(8),aria:'Perceptron'});
@@ -641,20 +683,20 @@ const tex=(src,display=true)=>{const el=h('span',{class:display?'tex tex-d':'tex
    `Gradient descent: step each weight downhill, opposite to its gradient, so subtracting a negative gradient makes the weight go UP. α = ${st.lr} keeps the step small: too big overshoots the minimum, too small takes forever (Lecture 8 slide 18). All weights update together, using gradients from the same forward pass.`,
    `That is one iteration. Press <b>Apply update → next epoch</b> a few times and watch the loss keep falling, by less each time as ŷ gets closer to y (the lecture's regression example still had a loss of about 0.19 after 1,000 epochs).`];
   steps.replaceChildren(...S.slice(0,st.step).map(([t,b],i)=>h('li',{},h('b',{},t+': '),h('span',{html:b}),h('div',{class:'small muted',style:'margin:3px 0 10px',html:'💡 '+WHY[i]}))));
-  // computational graph: values flow right (blue), derivatives flow back (red)
+  // computational graph: values flow right (pink), derivatives flow back (red)
   const v=(k,x,d=5)=>show(k)?fmt(x,d):'?';
   graphBox.innerHTML=chainSvg([{t:'xᵢ · wᵢ',v:'inputs × weights'},{t:'z₀',v:v(1,c.z),hl:st.step===1},{t:'ŷ',v:v(2,c.yh),hl:st.step===2},{t:'L',v:v(3,c.L,6),hl:st.step===3}],
    [{top:'Σ (add up)',bot:['∂z₀/∂wᵢ = xᵢ',show(6)?'= '+st.x.join(', '):'?'],on:show(6),hl:st.step===6},{top:'sigmoid S',bot:['∂ŷ/∂z₀ = ŷ(1 − ŷ)',show(5)?'= '+v(5,c.dy):'?'],on:show(5),hl:st.step===5},{top:'(ŷ − y)²',bot:['∂L/∂ŷ = 2(ŷ − y)',show(4)?'= '+v(4,c.dL):'?'],on:show(4),hl:st.step===4}],
    {id:'bpg',y:'y = '+st.y,aria:'Computational graph of the perceptron'})
-   +`<p class="small"><b>Chain rule:</b> multiply the red links from L back to the weight: ∂L/∂wᵢ = ${v(4,c.dL)} × ${v(5,c.dy)} × xᵢ${show(7)?' → ['+c.g.map(g=>fmt(g,5)).join(', ')+']':''}<br><span class="muted">Blue = forward pass (values flow right). Red = backward pass (blame flows left). The yellow box is the step you just revealed.</span></p>`;
+   +`<p class="small"><b>Chain rule:</b> multiply the red links from L back to the weight: ∂L/∂wᵢ = ${v(4,c.dL)} × ${v(5,c.dy)} × xᵢ${show(7)?' → ['+c.g.map(g=>fmt(g,5)).join(', ')+']':''}<br><span class="muted">Pink = forward pass (values flow right). Red = backward pass (blame flows left). The yellow box is the step you just revealed.</span></p>`;
   // where we are on the sigmoid and on the loss curve
   st.k=Math.min(st.k,n-1);const k=st.k,xk=st.x[k],wk=st.w[k],zO=c.z-xk*wk,Lw=w=>(sig(zO+xk*w)-st.y)**2,gk=c.g[k];
   let yTop=0;for(let i=0;i<=40;i++)yTop=Math.max(yTop,Lw(wk-4+i/5));yTop=Math.max(.05,+(yTop*1.1).toPrecision(2));
   wPick.replaceChildren(h('span',{class:'small'},'Plot the loss against: '),...st.x.map((_,i)=>h('button',{'aria-pressed':String(i===k),class:i===k?'primary':'',onclick:()=>{st.k=i;render()}},'w'+sub(i+1))));
   curves.replaceChildren(
-   h('div',{},h('b',{},'Where z₀ sits on the sigmoid'),h('div',{html:plot({id:'bps',x0:-6,x1:6,y0:0,y1:1,xl:'z₀',yl:'S',aria:'Sigmoid and its slope',fns:[[sig,'#7c9cff'],[z=>sig(z)*(1-sig(z)),'#ff6b6b',1]],pt:show(5)?[c.z,c.yh,c.dy]:null})}),
-    h('p',{class:'small',html:show(5)?`Blue = S(z), red dashed = its slope ŷ(1 − ŷ). At z₀ = ${fmt(c.z,4)} the yellow tangent has slope <b>${fmt(c.dy,4)}</b> (max 0.25 at z = 0). ${Math.abs(c.z)>4?'⚠️ This is the flat part of the curve: the gradient almost vanishes, so the weights barely learn (vanishing gradient).':'The curve is still fairly steep here, so the weights can learn.'}`:'<span class="muted">Reveal step 5 to see where your z₀ sits on the curve.</span>'})),
-   h('div',{},h('b',{},`The loss as w${sub(k+1)} changes (others fixed)`),h('div',{html:plot({id:'bpl',x0:wk-4,x1:wk+4,y0:0,y1:yTop,xl:'w'+sub(k+1),yl:'L',aria:'Loss against one weight',fns:[[Lw,'#c58bff']],pt:show(7)?[wk,c.L,gk]:null,arrow:show(8)&&Math.abs(gk)>1e-12?-Math.sign(gk):0})}),
+   h('div',{},h('b',{},'Where z₀ sits on the sigmoid'),h('div',{html:plot({id:'bps',x0:-6,x1:6,y0:0,y1:1,xl:'z₀',yl:'S',aria:'Sigmoid and its slope',fns:[[sig,'#ff2e97'],[z=>sig(z)*(1-sig(z)),'#ff3b3b',1]],pt:show(5)?[c.z,c.yh,c.dy]:null})}),
+    h('p',{class:'small',html:show(5)?`Pink = S(z), red dashed = its slope ŷ(1 − ŷ). At z₀ = ${fmt(c.z,4)} the yellow tangent has slope <b>${fmt(c.dy,4)}</b> (max 0.25 at z = 0). ${Math.abs(c.z)>4?'⚠️ This is the flat part of the curve: the gradient almost vanishes, so the weights barely learn (vanishing gradient).':'The curve is still fairly steep here, so the weights can learn.'}`:'<span class="muted">Reveal step 5 to see where your z₀ sits on the curve.</span>'})),
+   h('div',{},h('b',{},`The loss as w${sub(k+1)} changes (others fixed)`),h('div',{html:plot({id:'bpl',x0:wk-4,x1:wk+4,y0:0,y1:yTop,xl:'w'+sub(k+1),yl:'L',aria:'Loss against one weight',fns:[[Lw,'#39ff88']],pt:show(7)?[wk,c.L,gk]:null,arrow:show(8)&&Math.abs(gk)>1e-12?-Math.sign(gk):0})}),
     h('p',{class:'small',html:!show(7)?'<span class="muted">Reveal step 7 to see the slope at your weight.</span>':Math.abs(gk)<1e-12?`x${sub(k+1)} = 0, so the curve is flat in this direction: ∂L/∂w${sub(k+1)} = 0 and w${sub(k+1)} stays the same.`
      :`The yellow tangent is the gradient ∂L/∂w${sub(k+1)} = <b>${fmt(gk,5)}</b>. ${gk<0?'Negative slope: the loss goes down to the right, so the weight must go UP.':'Positive slope: the loss goes down to the left, so the weight must go DOWN.'}${show(8)?` The green arrow shows the direction; the real step α·|slope| = ${fmt(Math.abs(st.lr*gk),6)} is too small to see at this scale.`:''}`}),wPick));
   const NEXT=['Compute z₀ = Σ xᵢwᵢ: multiply each row\'s x and w, then add.','Squash z₀ with the sigmoid.','Square the gap between ŷ and y.','Differentiate (ŷ − y)² with respect to ŷ.','Differentiate the sigmoid: it can be written using ŷ itself.','In z₀ = x₁w₁ + x₂w₂ + …, what is left when you differentiate with respect to wᵢ?','Multiply the three links of the chain together.','Step each weight against its gradient, scaled by α.','Run the forward pass again with the new weights: did the loss go down?'];
@@ -677,11 +719,11 @@ const tex=(src,display=true)=>{const el=h('span',{class:display?'tex tex-d':'tex
    inp.nextSibling.textContent=ok?'✅':isNaN(v)?'⬜ fill this in':`❌ ${PH[i](q.k)}${firstBad>=0&&firstBad<i?' (It may also be wrong because an earlier value is wrong.)':''}`});if(good===5)win('bp-practice')}
  BADGES.add('bp-practice');newQ();markDone(pr,'bp-practice');
  // the learning loop, drawn as four boxes going clockwise
- const loopSvg=`<svg viewBox="0 0 560 250" class="net" role="img" aria-label="The learning loop: forward pass, loss, backward pass, update, then repeat"><defs><marker id="lpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c58bff"/></marker></defs>
-  ${[[20,20,'① Forward pass','x·w → Σ → S(z) → ŷ','#7c9cff'],[330,20,'② Loss','L = (ŷ − y)² vs the ground truth','#ffd166'],[330,170,'③ Backward pass','chain rule → ∂L/∂w for every weight','#ff6b6b'],[20,170,'④ Update (gradient descent)','w′ = w − α · ∂L/∂w','#4ade80']].map(([x,y,t,d,c])=>`<rect x="${x}" y="${y}" width="210" height="62" rx="12" fill="#161b33" stroke="${c}" stroke-width="2"/><text x="${x+105}" y="${y+25}" text-anchor="middle" font-size="14" font-weight="600" fill="${c}">${t}</text><text x="${x+105}" y="${y+46}" text-anchor="middle" font-size="11" fill="#cfd5f5">${d}</text>`).join('')}
-  ${[[230,51,326,51],[435,82,435,166],[330,201,234,201],[125,170,125,86]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#c58bff" stroke-width="2.5" marker-end="url(#lpA)"/>`).join('')}
-  <text x="278" y="42" text-anchor="middle" font-size="10.5" fill="#9aa3c7">predict</text><text x="445" y="128" font-size="10.5" fill="#9aa3c7">how wrong?</text><text x="282" y="194" text-anchor="middle" font-size="10.5" fill="#9aa3c7">who to blame</text><text x="115" y="132" text-anchor="end" font-size="10.5" fill="#9aa3c7">next iteration</text>
-  <text x="280" y="122" text-anchor="middle" font-size="12" fill="#fff">one lap = one iteration</text><text x="280" y="140" text-anchor="middle" font-size="11" fill="#9aa3c7">repeat over all the data (epochs) until the loss stops falling</text></svg>`;
+ const loopSvg=`<svg viewBox="0 0 560 250" class="net" role="img" aria-label="The learning loop: forward pass, loss, backward pass, update, then repeat"><defs><marker id="lpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#39ff88"/></marker></defs>
+  ${[[20,20,'① Forward pass','x·w → Σ → S(z) → ŷ','#ff2e97'],[330,20,'② Loss','L = (ŷ − y)² vs the ground truth','#ffd23f'],[330,170,'③ Backward pass','chain rule → ∂L/∂w for every weight','#ff3b3b'],[20,170,'④ Update (gradient descent)','w′ = w − α · ∂L/∂w','#39ff88']].map(([x,y,t,d,c])=>`<rect x="${x}" y="${y}" width="210" height="62" rx="12" fill="#0e0e12" stroke="${c}" stroke-width="2"/><text x="${x+105}" y="${y+25}" text-anchor="middle" font-size="14" font-weight="600" fill="${c}">${t}</text><text x="${x+105}" y="${y+46}" text-anchor="middle" font-size="11" fill="#e0e0ea">${d}</text>`).join('')}
+  ${[[230,51,326,51],[435,82,435,166],[330,201,234,201],[125,170,125,86]].map(([a,b,c,d])=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#39ff88" stroke-width="2.5" marker-end="url(#lpA)"/>`).join('')}
+  <text x="278" y="42" text-anchor="middle" font-size="10.5" fill="#a0a0b0">predict</text><text x="445" y="128" font-size="10.5" fill="#a0a0b0">how wrong?</text><text x="282" y="194" text-anchor="middle" font-size="10.5" fill="#a0a0b0">who to blame</text><text x="115" y="132" text-anchor="end" font-size="10.5" fill="#a0a0b0">next iteration</text>
+  <text x="280" y="122" text-anchor="middle" font-size="12" fill="#fff">one lap = one iteration</text><text x="280" y="140" text-anchor="middle" font-size="11" fill="#a0a0b0">repeat over all the data (epochs) until the loss stops falling</text></svg>`;
  const td=(...k)=>h('td',{style:'text-align:left'},...k);
  const stage=(n,what,math,eli)=>h('tr',{},td(h('b',{},n)),td(what),td(tex(math)),td(h('i',{},eli)));
  const ul=items=>h('ul',{},...items.map(t=>h('li',{html:t})));
@@ -759,14 +801,14 @@ function gdRun(lr,N,m=0,b=0,onIter){let cost=NaN;for(let i=0;i<N;i++){const e=GX
  const mse=(m,b)=>GX.reduce((a,x,k)=>a+(m*x+b-GY[k])**2,0)/8;
  function draw(){const md=2/8*GX.reduce((a,x,k)=>a+x*(m*x+b-GY[k]),0),bd=2/8*GX.reduce((a,x,k)=>a+(m*x+b-GY[k]),0),L=mse(m,b);if(isFinite(L)&&L<best)best=L;
   const y0=b,y8=8*m+b,y7=7*m+b,safe=v=>clamp(v,-50,60);
-  svg.innerHTML=`<rect x="50" y="30" width="464" height="270" fill="none" stroke="#2f3760"/>${[0,2,4,6,8,10].map(v=>`<text x="44" y="${sy(v)+4}" font-size="11" text-anchor="end" fill="#9aa3c7">${v}</text>`).join('')}${GX.concat(8).map(v=>`<text x="${sx(v)}" y="316" font-size="11" text-anchor="middle" fill="#9aa3c7">${v}</text>`).join('')}
-  <text x="${W/2}" y="20" font-size="12" text-anchor="middle" fill="#9aa3c7">Drag the two orange handles to fit the line yourself (↑/↓ keys work too)</text>
+  svg.innerHTML=`<rect x="50" y="30" width="464" height="270" fill="none" stroke="#2c2c38"/>${[0,2,4,6,8,10].map(v=>`<text x="44" y="${sy(v)+4}" font-size="11" text-anchor="end" fill="#a0a0b0">${v}</text>`).join('')}${GX.concat(8).map(v=>`<text x="${sx(v)}" y="316" font-size="11" text-anchor="middle" fill="#a0a0b0">${v}</text>`).join('')}
+  <text x="${W/2}" y="20" font-size="12" text-anchor="middle" fill="#a0a0b0">Drag the two yellow handles to fit the line yourself (↑/↓ keys work too)</text>
   <clipPath id="gdc"><rect x="50" y="30" width="464" height="270"/></clipPath><g clip-path="url(#gdc)">
-  ${GX.map((x,k)=>`<line x1="${sx(x)}" y1="${sy(GY[k])}" x2="${sx(x)}" y2="${sy(safe(m*x+b))}" stroke="#ff6b6b55" stroke-dasharray="3 3"/>`).join('')}
-  <line x1="${sx(0)}" y1="${sy(safe(y0))}" x2="${sx(8)}" y2="${sy(safe(y8))}" stroke="#7c9cff" stroke-width="3"/>
-  ${GX.map((x,k)=>`<circle cx="${sx(x)}" cy="${sy(GY[k])}" r="5" fill="#ff6b6b"/>`).join('')}</g>
-  <circle class="handle" data-h="0" tabindex="0" role="slider" aria-label="Line height at x = 0 (intercept b)" aria-valuenow="${y0.toFixed(2)}" cx="${sx(0)}" cy="${sy(clamp(y0,-0.5,10.5))}" r="10" fill="#ffb84d" stroke="#0c0f1c" stroke-width="2"/>
-  <circle class="handle" data-h="7" tabindex="0" role="slider" aria-label="Line height at x = 7" aria-valuenow="${y7.toFixed(2)}" cx="${sx(7)}" cy="${sy(clamp(y7,-0.5,10.5))}" r="10" fill="#ffb84d" stroke="#0c0f1c" stroke-width="2"/>`;
+  ${GX.map((x,k)=>`<line x1="${sx(x)}" y1="${sy(GY[k])}" x2="${sx(x)}" y2="${sy(safe(m*x+b))}" stroke="#ff3b3b55" stroke-dasharray="3 3"/>`).join('')}
+  <line x1="${sx(0)}" y1="${sy(safe(y0))}" x2="${sx(8)}" y2="${sy(safe(y8))}" stroke="#ff2e97" stroke-width="3"/>
+  ${GX.map((x,k)=>`<circle cx="${sx(x)}" cy="${sy(GY[k])}" r="5" fill="#ff3b3b"/>`).join('')}</g>
+  <circle class="handle" data-h="0" tabindex="0" role="slider" aria-label="Line height at x = 0 (intercept b)" aria-valuenow="${y0.toFixed(2)}" cx="${sx(0)}" cy="${sy(clamp(y0,-0.5,10.5))}" r="10" fill="#ffd23f" stroke="#000000" stroke-width="2"/>
+  <circle class="handle" data-h="7" tabindex="0" role="slider" aria-label="Line height at x = 7" aria-valuenow="${y7.toFixed(2)}" cx="${sx(7)}" cy="${sy(clamp(y7,-0.5,10.5))}" r="10" fill="#ffd23f" stroke="#000000" stroke-width="2"/>`;
   read.replaceChildren(...[['m (weight / slope)',fmt(m,4)],['b (bias / intercept)',fmt(b,4)],['MSE loss',fmt(L,4)],['md = ∂L/∂m',fmt(md,3)],['bd = ∂L/∂b',fmt(bd,3)],['Best MSE so far',fmt(best,4)]].map(([a,v])=>h('div',{},h('span',{class:'small muted'},a),h('b',{},v))));
   if(!anim&&L<0.25)win('gd-manual')}
  let dragH=null;
@@ -778,7 +820,7 @@ function gdRun(lr,N,m=0,b=0,onIter){let cost=NaN;for(let i=0;i<N;i++){const e=GX
  function stop(){if(anim){clearTimeout(anim);anim=null}}
  function lossPlot(hist,N){const W2=540,H2=170,lx=i=>50+i/Math.max(1,N-1)*470,ly=c=>{const l=Math.log10(Math.max(c,1e-3));return 150-(clamp(l,-1,6)+1)/7*130};
   const step=Math.max(1,Math.floor(hist.length/400)),pts=hist.filter((_,i)=>i%step===0||i===hist.length-1).map(([i,c])=>`${lx(i).toFixed(1)},${(isFinite(c)?ly(c):10).toFixed(1)}`).join(' ');
-  lossBox.innerHTML=`<svg viewBox="0 0 ${W2} ${H2}" class="net" role="img" aria-label="Loss per iteration, log scale"><text x="10" y="14" font-size="11" fill="#9aa3c7">Loss (log scale) vs iteration</text>${[-1,0,2,4,6].map(v=>`<text x="44" y="${ly(10**v)+4}" font-size="10" text-anchor="end" fill="#9aa3c7">1e${v}</text><line x1="50" x2="520" y1="${ly(10**v)}" y2="${ly(10**v)}" stroke="#2f3760"/>`).join('')}<polyline points="${pts}" fill="none" stroke="#3ecf8e" stroke-width="2"/><text x="520" y="166" font-size="10" text-anchor="end" fill="#9aa3c7">iteration ${N}</text></svg>`}
+  lossBox.innerHTML=`<svg viewBox="0 0 ${W2} ${H2}" class="net" role="img" aria-label="Loss per iteration, log scale"><text x="10" y="14" font-size="11" fill="#a0a0b0">Loss (log scale) vs iteration</text>${[-1,0,2,4,6].map(v=>`<text x="44" y="${ly(10**v)+4}" font-size="10" text-anchor="end" fill="#a0a0b0">1e${v}</text><line x1="50" x2="520" y1="${ly(10**v)}" y2="${ly(10**v)}" stroke="#2c2c38"/>`).join('')}<polyline points="${pts}" fill="none" stroke="#39ff88" stroke-width="2"/><text x="520" y="166" font-size="10" text-anchor="end" fill="#a0a0b0">iteration ${N}</text></svg>`}
  function run(){stop();const lr=+lrSel.value,N=+itSel.value,hist=[];m=0;b=0;let i=0;const per=Math.max(1,Math.ceil(N/120));
   const tick=()=>{const r=gdRun(lr,Math.min(per,N-i),m,b,(k,mm,bb,c)=>hist.push([i+k,c]));m=r.m;b=r.b;i+=per;lossPlot(hist,N);draw();
    if(i<N&&isFinite(m))anim=setTimeout(tick,16);else{anim=null;const c=hist[hist.length-1]?.[1];
@@ -796,7 +838,7 @@ function gdRun(lr,N,m=0,b=0,onIter){let cost=NaN;for(let i=0;i<N;i++){const e=GX
    h('div',{class:'g2'},h('div',{},svg),h('div',{},read,h('div',{class:'row'},h('label',{},'α '),lrSel,h('label',{},'iterations '),itSel,h('button',{class:'primary',onclick:run},'▶ Run gradient descent from m = b = 0')),out,lossBox))),
   card(h('h3',{},'Tut 8 Lab Q1(d–f) results table'),h('button',{onclick:e=>{tbl.hidden=!tbl.hidden;e.target.textContent=tbl.hidden?'Reveal the table':'Hide the table'}},'Reveal the table'),tbl),
   card(h('h3',{},'Model answers'),
-   model('Tut 8 Lab Q1(a): model + md and bd',`<svg viewBox="0 0 420 120" class="net" style="max-width:420px" role="img" aria-label="x times m plus b gives y hat"><circle cx="50" cy="70" r="20" fill="#1d3550" stroke="#7cc4ff" stroke-width="2"/><text x="50" y="75" font-size="13" text-anchor="middle">x</text><rect x="150" y="10" width="34" height="24" rx="6" fill="#3a2e10" stroke="#ffb84d"/><text x="167" y="27" font-size="13" text-anchor="middle">b</text><line x1="70" y1="70" x2="238" y2="70" stroke="#4a5590" stroke-width="2"/><text x="150" y="64" font-size="13" text-anchor="middle">m (weight)</text><line x1="175" y1="34" x2="242" y2="60" stroke="#ffb84d" stroke-dasharray="3 3"/><circle cx="260" cy="70" r="22" fill="#2a2150" stroke="#c58bff" stroke-width="2"/><text x="260" y="75" font-size="14" text-anchor="middle">Σ</text><line x1="283" y1="70" x2="330" y2="70" stroke="#9aa3c7" stroke-width="2"/><text x="338" y="75" font-size="14">ŷ = z = mx + b</text></svg>
+   model('Tut 8 Lab Q1(a): model + md and bd',`<svg viewBox="0 0 420 120" class="net" style="max-width:420px" role="img" aria-label="x times m plus b gives y hat"><circle cx="50" cy="70" r="20" fill="#2a0c1d" stroke="#ff7ac0" stroke-width="2"/><text x="50" y="75" font-size="13" text-anchor="middle">x</text><rect x="150" y="10" width="34" height="24" rx="6" fill="#3a2e10" stroke="#ffd23f"/><text x="167" y="27" font-size="13" text-anchor="middle">b</text><line x1="70" y1="70" x2="238" y2="70" stroke="#44445a" stroke-width="2"/><text x="150" y="64" font-size="13" text-anchor="middle">m (weight)</text><line x1="175" y1="34" x2="242" y2="60" stroke="#ffd23f" stroke-dasharray="3 3"/><circle cx="260" cy="70" r="22" fill="#0b2a19" stroke="#39ff88" stroke-width="2"/><text x="260" y="75" font-size="14" text-anchor="middle">Σ</text><line x1="283" y1="70" x2="330" y2="70" stroke="#a0a0b0" stroke-width="2"/><text x="338" y="75" font-size="14">ŷ = z = mx + b</text></svg>
     Loss: L(m,b) = (1/n) Σ (y − ŷ)², with ŷ = mx + b.<br><b>md</b> = ∂L/∂m = (1/n)Σ 2(ŷ − y)·x = <b>(2/n) Σ x(ŷ − y)</b><br><b>bd</b> = ∂L/∂b = (1/n)Σ 2(ŷ − y)·1 = <b>(2/n) Σ (ŷ − y)</b><br>Updates: m ← m − α·md, &nbsp; b ← b − α·bd`),
    model('Tut 8 Lab Q1(b, c): code in NN style + plot',`<pre>import numpy as np
 import matplotlib.pyplot as plt
@@ -893,7 +935,7 @@ function opLab(mode){
    if(mode==='conv')return w.reduce((t,[x,u,v])=>t+x*KERN[st.kn].k[u][v],0);const vals=w.map(x=>x[0]);return st.fn==='max'?Math.max(...vals):vals.reduce((x,y)=>x+y)/vals.length}))}}
  function render(){const r=result(),k=ks();st.pos=[clamp(st.pos[0],0,r.n-1),clamp(st.pos[1],0,r.m-1)];const[pi,pj]=st.pos;
   const g=h('div',{class:'grid',style:`grid-template-columns:repeat(${r.a[0].length},${pitch-2}px);grid-auto-rows:${pitch-2}px`});
-  r.a.forEach((row,i)=>row.forEach((v,j)=>{const isPad=i<st.p||j<st.p||i>=r.a.length-st.p||j>=row.length-st.p;g.append(h('div',{class:'cell'+(isPad?' padc':''),'data-i':i,'data-j':j,style:mode==='conv'&&!isPad&&v?'background:#3b4a8a':''},String(v)))}));
+  r.a.forEach((row,i)=>row.forEach((v,j)=>{const isPad=i<st.p||j<st.p||i>=r.a.length-st.p||j>=row.length-st.p;g.append(h('div',{class:'cell'+(isPad?' padc':''),'data-i':i,'data-j':j,style:mode==='conv'&&!isPad&&v?'background:#5c1f40':''},String(v)))}));
   const wEl=h('div',{class:'win',style:`left:${pj*st.s*pitch-2}px;top:${pi*st.s*pitch-2}px;width:${k*pitch+2}px;height:${k*pitch+2}px`});
   inBox.replaceChildren(g,wEl);
   // output
@@ -925,7 +967,7 @@ function opLab(mode){
   const ni=clamp(Math.round((ci-(k-1)/2)/st.s),0,r.n-1),nj=clamp(Math.round((cj-(k-1)/2)/st.s),0,r.m-1);if(ni!==st.pos[0]||nj!==st.pos[1]){st.pos=[ni,nj];render2()}}
  outBox.addEventListener('keydown',e=>{const d={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[e.key];if(!d||st.pred)return;e.preventDefault();const r=result();st.pos=[clamp(st.pos[0]+d[0],0,r.n-1),clamp(st.pos[1]+d[1],0,r.m-1)];render();outBox.querySelector('.sel')?.focus()});
  function check(){const r=result();let good=0,t=0;outBox.querySelectorAll('input.cellin').forEach(inp=>{const v=r.o[inp.dataset.i][inp.dataset.j],g=parseFloat(inp.value.replace(/[^\d.\-eE]/g,''));t++;const ok=Math.abs(g-v)<=(mode==='pool'&&st.fn==='avg'?0.5:1e-9);if(ok)good++;inp.parentNode.classList.toggle('ok',ok);inp.parentNode.classList.toggle('bad',!ok);inp.title=ok?'':'Not quite: click this cell to see the window and the terms to add up'});
-  msg.className='msg '+(good===t?'ok':'bad');msg.textContent=good===t?`All ${t} cells correct!`:`${good}/${t} correct. Click a red cell: the yellow window jumps to where the kernel sits for that cell and the line below lists exactly what to add up.${st.p?' Remember the purple padding cells are 0.':''}${st.s>1?' With stride '+st.s+' the window jumps '+st.s+' cells each move.':''}`;if(good===t)win(id)}
+  msg.className='msg '+(good===t?'ok':'bad');msg.textContent=good===t?`All ${t} cells correct!`:`${good}/${t} correct. Click a red cell: the yellow window jumps to where the kernel sits for that cell and the line below lists exactly what to add up.${st.p?' Remember the dark outlined padding cells are 0.':''}${st.s>1?' With stride '+st.s+' the window jumps '+st.s+' cells each move.':''}`;if(good===t)win(id)}
  const sel=(lab,opts,get,set)=>h('label',{},lab+' ',h('select',{onchange:e=>{set(e.target.value);render()}},...opts.map(([v,t])=>h('option',{value:v,selected:String(get())===String(v)},t))));
  if(mode==='conv'){
   const pal=h('div',{class:'zone pool'},h('div',{class:'small muted'},'Kernels: drag one onto the kernel slot'));Object.entries(KERN).forEach(([k,v])=>{const c=h('button',{class:'chip',type:'button'},v.t);draggable(c,{g:'kern',k});pal.append(c)});zone(pal,()=>{},'kernel palette');
@@ -934,7 +976,7 @@ function opLab(mode){
    sel('Stride S',[[1,1],[2,2]],()=>st.s,v=>st.s=+v),sel('Padding P',[[0,'0 (valid)'],[1,'1 layer'],[2,'2 layers (full)']],()=>st.p,v=>st.p=+v),
    h('label',{},h('input',{type:'checkbox',onchange:e=>{st.edit=e.target.checked}}),' ✏️ click pixels to toggle'),
    h('label',{},h('input',{type:'checkbox',onchange:e=>{st.pred=e.target.checked;msg.textContent='';render()}}),' 🎯 predict mode'),h('button',{class:'primary',onclick:check},'Check predictions'));
-  root.append(pal,ctl,h('div',{class:'row',style:'align-items:flex-start;gap:24px'},h('div',{},h('div',{class:'small muted'},'Input (drag the yellow window; purple = zero padding)'),inBox),slot,outBox),form,calc,msg)}
+  root.append(pal,ctl,h('div',{class:'row',style:'align-items:flex-start;gap:24px'},h('div',{},h('div',{class:'small muted'},'Input (drag the yellow window; dark outlined = zero padding)'),inBox),slot,outBox),form,calc,msg)}
  else{const mkCtl=()=>ctl.replaceChildren(sel('Feature map',[['tut','Tut 10 Q6 (9×11)'],['lect','Lecture 10 (4×4)']],()=>st.preset,v=>{st.preset=v;st.inp=v==='lect'?LPOOL:FMAP;[st.k,st.s]=v==='lect'?[2,1]:[3,2];mkCtl()}),
    sel('Pooling',[['max','Max'],['avg','Average']],()=>st.fn,v=>st.fn=v),sel('Kernel k',[[2,'2×2'],[3,'3×3']],()=>st.k,v=>st.k=+v),sel('Stride S',[[1,1],[2,2],[3,3]],()=>st.s,v=>st.s=+v),
    h('label',{},h('input',{type:'checkbox',checked:st.pred,onchange:e=>{st.pred=e.target.checked;msg.textContent='';render()}}),' 🎯 predict mode'),h('button',{class:'primary',onclick:check},'Check predictions'));mkCtl()}
@@ -973,22 +1015,22 @@ function opLab(mode){
  function fchk(restoring){if(restoring!==true)store('checks','cnn-shapes',true);let g=0,t=0;fill.querySelectorAll('input').forEach(i=>{t++;const ok=norm(i.value)===norm(i.dataset.a);if(ok)g++;i.closest('tr').querySelector('.fm').textContent=ok?'✅':i.value.trim()?'❌ '+i.dataset.h+' Start from the row above.':'⬜ '+i.dataset.h});fmsg.className='msg '+(g===t?'ok':'bad');fmsg.textContent=`${g}/${t} correct`+(g===t?'':'. Each row starts from the shape in the row above, so one early mistake carries down.');if(g===t)win('cnn-shapes')}
  markDone(fill,'cnn-shapes');if(SAVE.checks?.['cnn-shapes'])fchk(true);
  // ---- how-to + why for the shapes table, with small grid illustrations
- const grid=(x0,y0,n,cs,fill)=>{let s='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)s+=`<rect x="${x0+c*cs}" y="${y0+r*cs}" width="${cs-3}" height="${cs-3}" rx="3" fill="${fill(r,c)}" stroke="#4a5590"/>`;return s};
- const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="#cfd5f5" ${o}>${t}</text>`,AR=(a,b,y)=>`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#c58bff" stroke-width="2.5" marker-end="url(#cnA)"/>`;
- const MK=`<defs><marker id="cnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c58bff"/></marker></defs>`;
+ const grid=(x0,y0,n,cs,fill)=>{let s='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)s+=`<rect x="${x0+c*cs}" y="${y0+r*cs}" width="${cs-3}" height="${cs-3}" rx="3" fill="${fill(r,c)}" stroke="#44445a"/>`;return s};
+ const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="12" fill="#e0e0ea" ${o}>${t}</text>`,AR=(a,b,y)=>`<line x1="${a}" y1="${y}" x2="${b}" y2="${y}" stroke="#39ff88" stroke-width="2.5" marker-end="url(#cnA)"/>`;
+ const MK=`<defs><marker id="cnA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#39ff88"/></marker></defs>`;
  const svgW=(w,hh,aria,body)=>`<svg viewBox="0 0 ${w} ${hh}" class="net" style="max-width:${w+40}px" role="img" aria-label="${aria}">${MK}${body}</svg>`;
  const convSvg=svgW(430,180,'A 3 by 3 kernel sliding over a 5 by 5 input gives a 3 by 3 output',
-  T(20,20,'input 5 × 5')+grid(20,30,5,28,(r,c)=>r<3&&c<3?'#4a3d14':'#161b33')+`<rect x="18" y="28" width="85" height="85" fill="none" stroke="#ffd166" stroke-width="3" rx="4"/>`+`<rect x="74" y="28" width="85" height="85" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="4 3" rx="4"/>`
-  +AR(175,245,100)+T(178,90,'slide 1 step')+T(270,20,'output 3 × 3')+grid(270,58,3,28,(r,c)=>r===0&&c===0?'#ffd166':r===0&&c===2?'#8a7430':'#2a2150'));
+  T(20,20,'input 5 × 5')+grid(20,30,5,28,(r,c)=>r<3&&c<3?'#4a3d14':'#0e0e12')+`<rect x="18" y="28" width="85" height="85" fill="none" stroke="#ffd23f" stroke-width="3" rx="4"/>`+`<rect x="74" y="28" width="85" height="85" fill="none" stroke="#ffd23f" stroke-width="1.5" stroke-dasharray="4 3" rx="4"/>`
+  +AR(175,245,100)+T(178,90,'slide 1 step')+T(270,20,'output 3 × 3')+grid(270,58,3,28,(r,c)=>r===0&&c===0?'#ffd23f':r===0&&c===2?'#8a7430':'#0b2a19'));
  const poolSvg=svgW(430,190,'2 by 2 max pooling with stride 2 on a 5 by 5 input gives 2 by 2; the last row and column are dropped',
-  T(20,20,'input 5 × 5')+grid(20,30,5,28,(r,c)=>r===4||c===4?'#3a1e2a':((r>>1)+(c>>1))%2?'#1d3a5a':'#2a2150')+T(24,180,'✗ dropped','font-size="11" fill="#ff8fa3"')
-  +AR(175,245,100)+T(180,90,'max of each')+T(270,20,'output 2 × 2')+grid(270,58,2,40,(r,c)=>(r+c)%2?'#1d3a5a':'#2a2150'));
- const sq=(x,y,s,f,st='#4a5590')=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="4" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
+  T(20,20,'input 5 × 5')+grid(20,30,5,28,(r,c)=>r===4||c===4?'#2e1208':((r>>1)+(c>>1))%2?'#1d3a5a':'#0b2a19')+T(24,180,'✗ dropped','font-size="11" fill="#ff8a66"')
+  +AR(175,245,100)+T(180,90,'max of each')+T(270,20,'output 2 × 2')+grid(270,58,2,40,(r,c)=>(r+c)%2?'#1d3a5a':'#0b2a19'));
+ const sq=(x,y,s,f,st='#44445a')=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="4" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
  const depthSvg=svgW(560,172,'Each filter covers all input channels and makes one feature map, so the output depth equals the number of filters',
   T(20,18,'input 32 × 32 × 3')+[['#5a2030','R'],['#1e4a2a','G'],['#1d3a5a','B']].map(([f,l],i)=>sq(20+i*12,30+i*12,80,f)+T(28+i*12,46+i*12,l,'font-size="11"')).join('')
-  +T(150,18,'one filter 3 × 3 × 3')+[0,1,2].map(i=>sq(160+i*7,40+i*7,34,'#4a3d14','#ffd166')).join('')+T(150,110,'27 weights + 1 bias','font-size="11" fill="#9aa3c7"')
-  +AR(225,275,70)+T(290,18,'1 feature map')+sq(290,32,72,'#2a2150','#c58bff')
-  +T(390,18,'× 32 filters')+Array.from({length:6},(_,i)=>sq(390+i*9,32+i*9,72,'#2a2150','#c58bff')).join('')+T(392,166,'30 × 30 × 32','font-size="13" fill="#fff"'));
+  +T(150,18,'one filter 3 × 3 × 3')+[0,1,2].map(i=>sq(160+i*7,40+i*7,34,'#4a3d14','#ffd23f')).join('')+T(150,110,'27 weights + 1 bias','font-size="11" fill="#a0a0b0"')
+  +AR(225,275,70)+T(290,18,'1 feature map')+sq(290,32,72,'#0b2a19','#39ff88')
+  +T(390,18,'× 32 filters')+Array.from({length:6},(_,i)=>sq(390+i*9,32+i*9,72,'#0b2a19','#39ff88')).join('')+T(392,166,'30 × 30 × 32','font-size="13" fill="#fff"'));
  const howTo=h('details',{open:true},h('summary',{},'📘 How to work out each shape, and why'),
   h('p',{},'Every Keras layer turns the shape of the row above into a new shape. Work down the table one row at a time. The general output-size formula for a sliding window (convolution or pooling) is:'),
   tex('O=\\left\\lfloor\\frac{N+2P-K}{S}\\right\\rfloor+1'),
@@ -1004,9 +1046,9 @@ function opLab(mode){
   h('p',{class:'small',html:'<b>Method:</b> ① start from the shape in the row above; ② for Conv2D, take 2 off height and width and set depth = filters; ③ for MaxPooling2D, halve height and width (round down) and keep depth; ④ for Flatten, multiply H × W × C; ⑤ for Dense, the output is the number of units.<br><b>Why it matters:</b> the shapes have to line up. Flatten\'s size becomes the input size of the first Dense layer (and decides its number of weights), and the last Dense layer must have one unit per class. This is exactly what <code>model.summary()</code> prints.'}));
  // spoiler: the whole pipeline drawn to scale, plus the worked calculations
  const pipe=[['Input','32×32×3',32,3],['Conv','30×30×32',30,32],['Pool','15×15×32',15,32],['Conv','13×13×64',13,64],['Pool','6×6×64',6,64],['Conv','4×4×64',4,64],['Flatten','1024',0,1024],['Dense','64',0,64],['Dense','10',0,10]];
- let px=14,pb='';pipe.forEach(([n,s,H,C],i)=>{const cx=px;if(H){const side=H*3,layers=Math.min(6,1+Math.round(Math.log2(C)/1.3));for(let j=layers-1;j>=0;j--)pb+=sq(cx+j*4,110-side/2-j*4,side,i?'#2a2150':'#1d3a5a',i?'#c58bff':'#7c9cff');px+=side+layers*4+34}
-  else{const hgt=Math.max(12,Math.min(150,C/7));pb+=`<rect x="${cx}" y="${110-hgt/2}" width="16" height="${hgt}" rx="3" fill="#3a2f12" stroke="#ffd166"/>`;px+=50}
-  pb+=T(cx,196,n,'font-size="11" fill="#9aa3c7"')+T(cx,212,s,'font-size="11" fill="#fff"')});
+ let px=14,pb='';pipe.forEach(([n,s,H,C],i)=>{const cx=px;if(H){const side=H*3,layers=Math.min(6,1+Math.round(Math.log2(C)/1.3));for(let j=layers-1;j>=0;j--)pb+=sq(cx+j*4,110-side/2-j*4,side,i?'#0b2a19':'#1d3a5a',i?'#39ff88':'#ff2e97');px+=side+layers*4+34}
+  else{const hgt=Math.max(12,Math.min(150,C/7));pb+=`<rect x="${cx}" y="${110-hgt/2}" width="16" height="${hgt}" rx="3" fill="#3a2f12" stroke="#ffd23f"/>`;px+=50}
+  pb+=T(cx,196,n,'font-size="11" fill="#a0a0b0"')+T(cx,212,s,'font-size="11" fill="#fff"')});
  const pipeSvg=svgW(px,220,'The CIFAR-10 model drawn to scale: feature maps shrink while depth grows, then flatten to 1024, dense 64, dense 10',pb);
  const worked=h('details',{},h('summary',{},'🔓 Worked solution, step by step (spoiler)'),h('div',{html:pipeSvg}),
   h('p',{class:'small muted'},'Height and width shrink at every conv/pool, while the depth (number of feature maps) grows: the network trades "where" for "what". Then everything is flattened and squeezed down to one score per class.'),
@@ -1278,9 +1320,9 @@ function practice(id,rows,intro,noSave=false){BADGES.add(id);const sv=noSave?nul
  function draw(sync=true){const a=Math.min(st.a,st.b),b=Math.max(st.a,st.b);let c='',sh=`M${sx(clamp(a,lo(),hi()))},200`;
   for(let i=0;i<=200;i++){const x=lo()+i/200*(hi()-lo());c+=(i?'L':'M')+sx(x).toFixed(1)+','+sy(f(x)).toFixed(1)}
   const A=clamp(a,lo(),hi()),B=clamp(b,lo(),hi());for(let i=0;i<=100;i++){const x=A+i/100*(B-A);sh+=`L${sx(x).toFixed(1)},${sy(f(x)).toFixed(1)}`}sh+=`L${sx(B)},200Z`;
-  const ticks=[-3,-2,-1,0,1,2,3].map(k=>{const x=st.X+k*st.s;return`<line x1="${sx(x)}" x2="${sx(x)}" y1="200" y2="206" stroke="#9aa3c7"/><text x="${sx(x)}" y="219" font-size="11" text-anchor="middle" fill="#9aa3c7">${k?(k>0?'+':'')+k+'σ':'X'}</text><text x="${sx(x)}" y="233" font-size="10" text-anchor="middle" fill="#6b7398">${+x.toFixed(2)}</text>`}).join('');
-  const hd=k=>{const x=sx(clamp(st[k],lo(),hi()));return`<g class="handle" data-k="${k}" tabindex="0" role="slider" aria-label="Bound ${k}, use Left and Right arrows" aria-valuenow="${st[k]}" style="cursor:ew-resize"><line x1="${x}" x2="${x}" y1="26" y2="200" stroke="#ffb84d" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x-10}" y="6" width="20" height="20" rx="5" fill="#ffb84d"/><text x="${x}" y="21" font-size="12" text-anchor="middle" style="fill:#0b0e1a">${k}</text></g>`};
-  svg.innerHTML=`<path d="${sh}" fill="#7c9cff55"/><path d="${c}" fill="none" stroke="#7c9cff" stroke-width="2.5"/><line x1="40" x2="520" y1="200" y2="200" stroke="#4a5590"/>${ticks}${hd('a')}${hd('b')}`;
+  const ticks=[-3,-2,-1,0,1,2,3].map(k=>{const x=st.X+k*st.s;return`<line x1="${sx(x)}" x2="${sx(x)}" y1="200" y2="206" stroke="#a0a0b0"/><text x="${sx(x)}" y="219" font-size="11" text-anchor="middle" fill="#a0a0b0">${k?(k>0?'+':'')+k+'σ':'X'}</text><text x="${sx(x)}" y="233" font-size="10" text-anchor="middle" fill="#6e6e7c">${+x.toFixed(2)}</text>`}).join('');
+  const hd=k=>{const x=sx(clamp(st[k],lo(),hi()));return`<g class="handle" data-k="${k}" tabindex="0" role="slider" aria-label="Bound ${k}, use Left and Right arrows" aria-valuenow="${st[k]}" style="cursor:ew-resize"><line x1="${x}" x2="${x}" y1="26" y2="200" stroke="#ffd23f" stroke-width="2" stroke-dasharray="4 3"/><rect x="${x-10}" y="6" width="20" height="20" rx="5" fill="#ffd23f"/><text x="${x}" y="21" font-size="12" text-anchor="middle" style="fill:#000000">${k}</text></g>`};
+  svg.innerHTML=`<path d="${sh}" fill="#ff2e9755"/><path d="${c}" fill="none" stroke="#ff2e97" stroke-width="2.5"/><line x1="40" x2="520" y1="200" y2="200" stroke="#44445a"/>${ticks}${hd('a')}${hd('b')}`;
   const za=(a-st.X)/st.s,zb=(b-st.X)/st.s,P=Phi(zb)-Phi(za);
   read.replaceChildren(...statCards([['z of a = (a − X)/σ',fmt(za,3)],['z of b = (b − X)/σ',fmt(zb,3)],['P(a ≤ x ≤ b)',(P*100).toFixed(2)+' %'],['P(x ≤ b)',(Phi(zb)*100).toFixed(2)+' %'],['P(x > b)',((1-Phi(zb))*100).toFixed(2)+' %'],['P(x < a)',(Phi(za)*100).toFixed(2)+' %']]));
   if(sync)['a','b'].forEach(k=>{const e=document.getElementById('nd-'+k);if(e)e.value=+st[k].toFixed(2)})}
@@ -1298,9 +1340,9 @@ function practice(id,rows,intro,noSave=false){BADGES.add(id);const sv=noSave?nul
    h('tr',{},h('th',{},'Σ'),...[r.Sx,r.Sy,r.Sxx,r.Sxy].map(v=>h('th',{},String(f7(v)))))));
   lsRes.replaceChildren(...statCards([['N',r.N],['Δ = NΣx² − (Σx)²',f7(r.D)],['A = (Σx²Σy − ΣxΣxy)/Δ',fmt(r.A,5)],['B = (NΣxy − ΣxΣy)/Δ',Math.abs(r.B)<1e-3?r.B.toExponential(4):fmt(r.B,5)]]));
   const xmin=Math.min(...d.x),xmax=Math.max(...d.x),ymin=Math.min(...d.y),ymax=Math.max(...d.y),pad=(ymax-ymin)*.15||1,X=v=>50+(v-xmin)/(xmax-xmin)*440,Y=v=>230-(v-(ymin-pad))/(ymax-ymin+2*pad)*200;
-  lsSvg.innerHTML=`<rect x="50" y="30" width="440" height="200" fill="none" stroke="#2f3760"/>${d.x.map((x,i)=>`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(d.y[i])}" y2="${Y(r.A+r.B*x)}" stroke="#ff6b6b88" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(d.y[i])}" r="5" fill="#ff6b6b"/>`).join('')}<line x1="${X(xmin)}" y1="${Y(r.A+r.B*xmin)}" x2="${X(xmax)}" y2="${Y(r.A+r.B*xmax)}" stroke="#7c9cff" stroke-width="2.5"/><text x="270" y="20" font-size="12" text-anchor="middle" fill="#9aa3c7">Blue = least-squares line, dashed red = residuals yᵢ − (A + Bxᵢ)</text><text x="50" y="248" font-size="10" fill="#9aa3c7">x = ${xmin}</text><text x="490" y="248" font-size="10" text-anchor="end" fill="#9aa3c7">x = ${xmax}</text>`}
+  lsSvg.innerHTML=`<rect x="50" y="30" width="440" height="200" fill="none" stroke="#2c2c38"/>${d.x.map((x,i)=>`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(d.y[i])}" y2="${Y(r.A+r.B*x)}" stroke="#ff3b3b88" stroke-dasharray="3 3"/><circle cx="${X(x)}" cy="${Y(d.y[i])}" r="5" fill="#ff3b3b"/>`).join('')}<line x1="${X(xmin)}" y1="${Y(r.A+r.B*xmin)}" x2="${X(xmax)}" y2="${Y(r.A+r.B*xmax)}" stroke="#ff2e97" stroke-width="2.5"/><text x="270" y="20" font-size="12" text-anchor="middle" fill="#a0a0b0">Pink = least-squares line, dashed red = residuals yᵢ − (A + Bxᵢ)</text><text x="50" y="248" font-size="10" fill="#a0a0b0">x = ${xmin}</text><text x="490" y="248" font-size="10" text-anchor="end" fill="#a0a0b0">x = ${xmax}</text>`}
  const dsSel=h('select',{'aria-label':'Dataset',onchange:e=>{ds=e.target.value;drawLS()}},...Object.entries(DS).map(([k,v])=>h('option',{value:k},v.t)));
- P_('stats').append(card(h('h2',{},'Level A · Statistics & fitting'),...refs('Lecture 3'),h('p',{class:'muted'},'The normal (Gauss) distribution and the least-squares "best fit" line. Drag the orange a and b handles to shade a probability.'),
+ P_('stats').append(card(h('h2',{},'Level A · Statistics & fitting'),...refs('Lecture 3'),h('p',{class:'muted'},'The normal (Gauss) distribution and the least-squares "best fit" line. Drag the yellow a and b handles to shade a probability.'),
    h('div',{class:'row'},h('label',{},'Mean X ',inp('X')),h('label',{},'σ ',inp('s')),h('label',{},'a ',inp('a')),h('label',{},'b ',inp('b'))),h('div',{class:'g2'},svg,read)),
   card(h('h3',{},'Practice: the Lecture 3 example (X = 5.0, σ = 2.0)'),...refs('Lecture 3'),practice('normal-practice',[
    ['(a) between 3 and 7',pr(3,7),.3,'Turn each bound into z = (x − X)/σ. Both land exactly one σ from the mean.'],['(b) between 4 and 6',pr(4,6),.3,'z = ±0.5. That is half a σ each side, so the area is less than the ±1σ area.'],
@@ -1322,7 +1364,7 @@ function practice(id,rows,intro,noSave=false){BADGES.add(id);const sv=noSave?nul
 (function(){
  const D=[['2',0],['7',0],['5',1],['3',0],['5',1],['4',0],['6',0],['5',1],['5',1],['5',1],['5',1]];
  const th=h('input',{type:'range',min:0,max:D.length,step:1,value:6,style:'width:min(520px,100%)','aria-label':'Decision threshold: digits to the right are predicted to be a 5'}),tiles=h('div',{class:'row',style:'gap:4px;align-items:stretch'}),thR=h('div',{class:'stat'});
- function drawTh(){const k=+th.value;tiles.replaceChildren(...D.flatMap(([d,p],i)=>{const t=h('div',{class:'cell',style:`width:40px;height:52px;font-size:20px;${i>=k?'background:#3b4a8a;':''}${p?'box-shadow:inset 0 0 0 2px #3ecf8e':''}`},d);return i===k?[h('div',{style:'width:4px;background:#ffb84d;border-radius:2px'}),t]:[t]}),k===D.length?h('div',{style:'width:4px;background:#ffb84d'}):'');
+ function drawTh(){const k=+th.value;tiles.replaceChildren(...D.flatMap(([d,p],i)=>{const t=h('div',{class:'cell',style:`width:40px;height:52px;font-size:20px;${i>=k?'background:#5c1f40;':''}${p?'box-shadow:inset 0 0 0 2px #39ff88':''}`},d);return i===k?[h('div',{style:'width:4px;background:#ffd23f;border-radius:2px'}),t]:[t]}),k===D.length?h('div',{style:'width:4px;background:#ffd23f'}):'');
   const c=(pos,act)=>D.filter(([,p],i)=>(i>=k)===pos&&!!p===act).length,TP=c(true,true),FP=c(true,false),FN=c(false,true),TN=c(false,false);
   thR.replaceChildren(...statCards([['TP',TP],['FP',FP],['FN',FN],['TN',TN],['Precision',TP+FP?(100*TP/(TP+FP)).toFixed(0)+' %':'— (none predicted)'],['Recall',(100*TP/(TP+FN)).toFixed(0)+' %']]))}
  th.oninput=drawTh;
@@ -1358,7 +1400,7 @@ function practice(id,rows,intro,noSave=false){BADGES.add(id);const sv=noSave?nul
    bins:[{id:'bin',label:'Binary',desc:'exactly two classes, one label.'},{id:'multi',label:'Multiclass',desc:'one label chosen from more than two classes.'},{id:'mlab',label:'Multilabel',desc:'SEVERAL binary labels per instance.'},{id:'mout',label:'Multioutput',desc:'several labels, each with more than two possible values.'}],
    items:pick([['5-detector: 5 or not-5','bin','two classes.'],['Spam or ham','bin','two classes.'],['Which digit 0–9','multi','one of ten classes.'],['Which of 10 CIFAR-10 objects','multi','one of ten.'],['Face tagging: [Alice yes, Bob no, Charlie yes]','mlab','three yes/no labels at once.'],['Digit is "large (≥7)?" and "odd?"','mlab','two binary labels.'],['Remove noise: predict every pixel\'s value 0–255','mout','one label per pixel, each with 256 values.']])})),
   card(h('h3',{},'Confusion matrix practice'),...refs('Lecture 6','Lecture 8'),h('p',{class:'small muted'},'Rows = actual class, columns = predicted class (Lecture 6 convention).'),cm),
-  card(h('h3',{},'Precision/recall trade-off: drag the threshold'),...refs('Lecture 6'),h('p',{class:'small muted'},'Digits sorted by the classifier\'s score (low → high). Green outline = it really is a 5. Everything right of the orange threshold is predicted "5". Try to make precision 100% and see what happens to recall.'),tiles,th,thR),
+  card(h('h3',{},'Precision/recall trade-off: drag the threshold'),...refs('Lecture 6'),h('p',{class:'small muted'},'Digits sorted by the classifier\'s score (low → high). Green outline = it really is a 5. Everything right of the yellow threshold is predicted "5". Try to make precision 100% and see what happens to recall.'),tiles,th,thR),
   card(h('h3',{},'Multiclass: OvA vs OvO'),...refs('Lecture 6'),h('div',{class:'row'},h('label',{},'Classes N ',nIn),ovo)),
   card(h('h3',{},'Model answers & key facts'),
    model('Framing the California housing problem (Lecture 5)','Supervised (labelled districts), <b>multivariate regression</b> (predict a value from many features), plain <b>batch learning</b> (no continuous data flow, fits in memory). Performance measure: RMSE. Check your assumptions: if the downstream system only needed price categories, it would be a classification task instead.'),
@@ -1571,15 +1613,15 @@ async function ask(u){busy=true;
 
 // ================= Guide panels: what you're looking at + hints (never the answers) =================
 const GUIDES={
- stats:{look:['<b>Top card</b>: a normal (bell) curve. The orange <b>a</b> and <b>b</b> handles can be dragged (or focused and moved with ←/→); the shaded area is the probability between them, shown on the right with the z-values.','<b>Practice</b>: the Lecture 3 worked example. Wrong answers get a hint, not the number.','<b>Least squares</b>: the data as a table with x² and xy columns and their sums Σ, then A, B and Δ, and a plot of the line with its residuals.'],hints:['Every normal-distribution question starts the same way: convert each bound to z = (x − X)/σ.','"Between" means subtract two left-hand areas; "more than" means 100% minus a left-hand area.','For least squares, build the Σx, Σy, Σx², Σxy columns first: the formulas only use those four sums and N.']},
- ml:{look:['Drag games (T/P/E, kinds of learning system, ML challenges, data preparation, fine-tuning & testing, algorithms by type, kinds of classification task) and one reorder list (the 8 project steps).','<b>Confusion matrix practice</b>: rows are the actual class and columns the predicted class.','<b>Threshold slider</b>: digits sorted by score; everything right of the orange line is predicted "5", and green outlines are real 5s.'],hints:['For T/P/E ask: is it the job, the score, or the data?','Overfitting = good on training data, bad on new data. Underfitting = bad even on training data.','Precision looks down the "predicted positive" column; recall looks along the "actual positive" row.','Move the threshold right and watch which of FP and FN goes down.']},
+ stats:{look:['<b>Top card</b>: a normal (bell) curve. The yellow <b>a</b> and <b>b</b> handles can be dragged (or focused and moved with ←/→); the shaded area is the probability between them, shown on the right with the z-values.','<b>Practice</b>: the Lecture 3 worked example. Wrong answers get a hint, not the number.','<b>Least squares</b>: the data as a table with x² and xy columns and their sums Σ, then A, B and Δ, and a plot of the line with its residuals.'],hints:['Every normal-distribution question starts the same way: convert each bound to z = (x − X)/σ.','"Between" means subtract two left-hand areas; "more than" means 100% minus a left-hand area.','For least squares, build the Σx, Σy, Σx², Σxy columns first: the formulas only use those four sums and N.']},
+ ml:{look:['Drag games (T/P/E, kinds of learning system, ML challenges, data preparation, fine-tuning & testing, algorithms by type, kinds of classification task) and one reorder list (the 8 project steps).','<b>Confusion matrix practice</b>: rows are the actual class and columns the predicted class.','<b>Threshold slider</b>: digits sorted by score; everything right of the yellow line is predicted "5", and green outlines are real 5s.'],hints:['For T/P/E ask: is it the job, the score, or the data?','Overfitting = good on training data, bad on new data. Underfitting = bad even on training data.','Precision looks down the "predicted positive" column; recall looks along the "actual positive" row.','Move the threshold right and watch which of FP and FN goes down.']},
  types:{look:['Drag games: grey chips at the top are the palette, dashed boxes are where they go. Drag a chip, or Tab to it, press Enter, then press Enter on a box.','<b>Check</b> marks green/red and explains every wrong chip. <b>💡 Hint</b> nudges you about one chip without naming its box.'],hints:['Ask of each card: does the data come with the right answer attached?','No answers attached: is the system finding patterns by itself, or getting a score for its actions?','Could the output be 24.37? If an in-between value makes sense, it is continuous.','Write a network as layer sizes (the input counts as Layer 1), then count the layers that are neither first nor last.']},
- build:{look:['<b>Palette</b>: drag ➕ Neuron, ➖ Remove, 🟧 Bias or an activation onto a layer card (or use the − / + buttons). Layer 1 is always the input layer.','<b>Diagram</b>: blue circles are inputs x, split circles are neurons (Σ | activation), orange b is a bias. Weight labels use w&lt;layer&gt;<sub>source,destination</sub>.','<b>System table</b>: one row per layer and one weight matrix per connection set, then the forward-propagation equations.','Pick a <b>challenge</b>, build it, press Check; 💡 Hint gives challenge-specific nudges.'],hints:['Read the question for: number of inputs, total layers (input included), neurons per layer, activation, bias.','Total layers − 2 = hidden layers.','Weights between two layers = (nodes in the earlier layer) × (neurons in the later layer).','A bias adds one parameter per neuron of the layer that receives it.']},
- act:{look:['Buttons pick a function: the blue line is f(z), the red dashed line is its derivative f′(z).','The softmax sliders show how three outputs become probabilities.','The drag game lets one chip go into several boxes (it copies).'],hints:['Look at each curve far to the left (very negative z) and far to the right.','A curve that flattens at a ceiling has a bounded output.','For Q4, is the red dashed line flat, or does it curve?']},
- bp:{look:['A sigmoid perceptron with your x and w values. <b>Reveal next step</b> walks through forward pass, loss, the three chain-rule links and the update. Predict each step first!','The <b>system table</b> fills in column by column as you step.','Under the table, the <b>computational graph</b> shows values flowing forward (blue) and derivatives flowing back (red); the curve plots show where you are on the sigmoid and on the loss curve.','Further down: why each derivative is what it is, how to read the signs, and how it extends to a bias, many samples and hidden layers.','Below: a drag puzzle for the chain rule and a practice question with fresh numbers.'],hints:['Forward: multiply each input by its weight, add, then squash with the sigmoid.','Loss for one sample: square the gap between prediction and target.','Backward: split ∂L/∂w into loss→prediction, prediction→sum, sum→weight.','In z₀ = x₁w₁ + x₂w₂ + …, what multiplies w₂?','Update: move the weight a little against its gradient, scaled by α.']},
- gd:{look:['Red dots are the lecture data and the blue line is ŷ = mx + b. Drag the two orange handles to fit it yourself; dashed red lines are the errors.','md and bd tell you which way the loss falls. <b>Run</b> animates gradient descent; the green curve is the loss (log scale).','The results table for the tutorial is hidden behind a button.'],hints:['Make the dashed red lines as short as possible overall.','If md is positive, decreasing m lowers the loss (same for bd and b).','Try each α with 10 then 100 iterations: does the loss shrink or explode?','A big α can jump right over the bottom of the loss bowl.']},
+ build:{look:['<b>Palette</b>: drag ➕ Neuron, ➖ Remove, 🟧 Bias or an activation onto a layer card (or use the − / + buttons). Layer 1 is always the input layer.','<b>Diagram</b>: pink circles are inputs x, split circles are neurons (Σ | activation), yellow b is a bias. Weight labels use w&lt;layer&gt;<sub>source,destination</sub>.','<b>System table</b>: one row per layer and one weight matrix per connection set, then the forward-propagation equations.','Pick a <b>challenge</b>, build it, press Check; 💡 Hint gives challenge-specific nudges.'],hints:['Read the question for: number of inputs, total layers (input included), neurons per layer, activation, bias.','Total layers − 2 = hidden layers.','Weights between two layers = (nodes in the earlier layer) × (neurons in the later layer).','A bias adds one parameter per neuron of the layer that receives it.']},
+ act:{look:['Buttons pick a function: the pink line is f(z), the red dashed line is its derivative f′(z).','The softmax sliders show how three outputs become probabilities.','The drag game lets one chip go into several boxes (it copies).'],hints:['Look at each curve far to the left (very negative z) and far to the right.','A curve that flattens at a ceiling has a bounded output.','For Q4, is the red dashed line flat, or does it curve?']},
+ bp:{look:['A sigmoid perceptron with your x and w values. <b>Reveal next step</b> walks through forward pass, loss, the three chain-rule links and the update. Predict each step first!','The <b>system table</b> fills in column by column as you step.','Under the table, the <b>computational graph</b> shows values flowing forward (pink) and derivatives flowing back (red); the curve plots show where you are on the sigmoid and on the loss curve.','Further down: why each derivative is what it is, how to read the signs, and how it extends to a bias, many samples and hidden layers.','Below: a drag puzzle for the chain rule and a practice question with fresh numbers.'],hints:['Forward: multiply each input by its weight, add, then squash with the sigmoid.','Loss for one sample: square the gap between prediction and target.','Backward: split ∂L/∂w into loss→prediction, prediction→sum, sum→weight.','In z₀ = x₁w₁ + x₂w₂ + …, what multiplies w₂?','Update: move the weight a little against its gradient, scaled by α.']},
+ gd:{look:['Red dots are the lecture data and the pink line is ŷ = mx + b. Drag the two yellow handles to fit it yourself; dashed red lines are the errors.','md and bd tell you which way the loss falls. <b>Run</b> animates gradient descent; the green curve is the loss (log scale).','The results table for the tutorial is hidden behind a button.'],hints:['Make the dashed red lines as short as possible overall.','If md is positive, decreasing m lowers the loss (same for bd and b).','Try each α with 10 then 100 iterations: does the loss shrink or explode?','A big α can jump right over the bottom of the loss bowl.']},
  tensor:{look:['A rank table (0D–5D), two drag games, and an MNIST-style image with a draggable 15 × 20 crop box.'],hints:['ndim = how many brackets come before the first number.','shape = count the items at each bracket level, outermost first.','dtype: whole numbers, decimals or text? For text, look at the longest string.','numpy slices rows (y) first, then columns (x).']},
- conv:{look:['Drag a kernel onto the slot. Input: blue = 1, purple = zero padding. The yellow window is where the kernel sits; drag it, or click an output cell.','The line under the grids shows the multiplication for the selected cell. 🎯 Predict mode hides the outputs so you can work them out.','The pooling lab below works the same way with max or average.'],hints:['Each output cell = Σ (input under the window × kernel value in the same spot).','The identity kernel has a single 1 in the middle: what does it pick out?','Stride 2: the window jumps 2 cells per move. Where does it land?','With padding, compute the new size first using the output-size formula.','Pooling has no weights: just the max or the mean of the window.']},
+ conv:{look:['Drag a kernel onto the slot. Input: pink = 1, dark outlined = zero padding. The yellow window is where the kernel sits; drag it, or click an output cell.','The line under the grids shows the multiplication for the selected cell. 🎯 Predict mode hides the outputs so you can work them out.','The pooling lab below works the same way with max or average.'],hints:['Each output cell = Σ (input under the window × kernel value in the same spot).','The identity kernel has a single 1 in the middle: what does it pick out?','Stride 2: the window jumps 2 cells per move. Where does it land?','With padding, compute the new size first using the output-size formula.','Pooling has no weights: just the max or the mean of the window.']},
  cnn:{look:['Two reorder lists: drag the ⠿ grip (rows slide aside), or focus a grip and use ↑/↓.','A shape table to fill in for the Lecture 10 CIFAR-10 model, an output-size calculator, and a deep-learning taxonomy drag game.'],hints:['A CNN first extracts features, then classifies.','Feature extraction repeats one pair of layers twice.','Dense layers only accept 1D input: what must happen first?','3 × 3 conv, no padding, stride 1: each side loses 2. A 2 × 2 pool with stride 2 halves it (rounding down).']},
  formulas:{look:['Every formula, grouped. Type in the filter box (or press / or Ctrl+F) to find one.','The match game asks you to drag names onto formulas.'],hints:['A squared difference is a loss; e⁻ᶻ means sigmoid; ⌊…⌋ + 1 is an output size.','"2/n" comes from differentiating a square.']},
  glossary:{look:[`All ${GLOSS.length} technical terms from the syllabus, grouped by lecture/tutorial, with a search box (/ or Ctrl+F).`,'Term match deals 8 random terms per round: drag each onto its definition.'],hints:['If two definitions look alike, look for the one key word that differs (e.g. "chance" vs "flawed method").']},
