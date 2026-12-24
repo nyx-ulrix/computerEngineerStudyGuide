@@ -7,7 +7,7 @@ description: Turn a folder of lecture notes and tutorials (PDF, slides) into a s
 
 Builds a one-file HTML study game from a course folder, the way Neuron Quest was built for CEG2003 (Lectures 3–10, Tutorials 7–10). Everything the owner asked for over that build is folded in below, so the first version already has it.
 
-Source and history: public repo nyx-ulrix/computerEngineerStudyGuide, cloned at `C:\Users\owner\Github\computerEngineerStudyGuide` (this skill folder is a junction to its `skill/`). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs or a game with an embedded syllabus to it; cropped screenshots that questions need are fine.
+Source and history: public repo nyx-ulrix/computerEngineerStudyGuide (this skill folder is a junction to the `skill/` folder of a local clone). Improvements to the engine, checklist or pitfalls go there; see its CLAUDE.md. Never commit course PDFs or a game with an embedded syllabus to it; cropped screenshots that questions need are fine.
 
 Bundled files (this skill's folder):
 - `template/game-template.html`: the full Neuron Quest game with its syllabus text stripped. It keeps the 4 cropped screenshots its questions need (`FIG`). Reuse its **engine** and replace its **content**.
