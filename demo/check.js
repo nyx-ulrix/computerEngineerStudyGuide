@@ -50,4 +50,11 @@ assert(GLOSS.every(g=>g[0]&&g[1]&&TOPIC[g[2]]));same(new Set(GLOSS.map(g=>g[0]))
 // The page shows the same notes as notes.md and loads nothing from another site
 same(html.split('id="syllabus">\n')[1].split('</script>')[0].replaceAll('\\u003c','<'),read('notes.md'),'index.html and notes.md differ');
 assert(!/https?:\/\/(?!www\.w3\.org\/2000\/svg)/.test(html),'external address in index.html');
+// Engine, in the sample and in the template it was made from
+for(const f of['index.html','../skill/template/game-template.html']){const page=read(f),fmt=new Function(page.match(/^const fmt=.*$/m)[0]+'\nreturn fmt')();
+ for(const[v,t]of[[101100,'101100'],[-101100,'-101100'],[1011001110001111,'1011001110001111'],[123456.789,'123456.789'],[0.123456,'0.1235'],[0,'0'],[6.022e23,'6.022e+23'],[1.6e-19,'1.600e-19']])same(fmt(v),t,f);
+ // a game restored before it is on the page must wait for its card, or it gets a second Done tag
+ let tags=0;const el={isConnected:false,closest:()=>null,classList:{toggle(){}},querySelector:()=>tags||null,prepend(){tags++}};
+ const upd=new Function('DONE','P','h',page.match(/^function updDone[^]*?tag\.remove\(\)}/m)[0]+'}\nreturn updDone')([[el,'x']],{x:1},()=>0);
+ upd();same(tags,0,f);el.isConnected=true;upd();upd();same(tags,1,f)}
 console.log(`all demo checks passed (${made} generated questions)`);
