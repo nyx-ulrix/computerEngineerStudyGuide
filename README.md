@@ -4,7 +4,7 @@
 
 **A Claude Code skill that turns a folder of lecture notes into a one-file interactive study game.**
 
-[User guide](docs/USER_GUIDE.md) · [Implementation](docs/IMPLEMENTATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md)
+[**Live demo**](https://study-guide.liewjiaen.com) · [User guide](docs/USER_GUIDE.md) · [Implementation](docs/IMPLEMENTATION.md) · [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISIONS.md)
 
 ![HTML](https://img.shields.io/badge/HTML-single_file-E34F26?logo=html5&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-no_framework-F7DF1E?logo=javascript&logoColor=black)
