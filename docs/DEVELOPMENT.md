@@ -55,6 +55,21 @@ Save the longest `<script>` in the template to a `.js` file outside the repo and
 
 There is no automated test. Follow section 6 of [`SKILL.md`](../skill/SKILL.md): no console errors, every game solvable, progress survives a reload, and no overflow at 320, 375, 768 and 1440 px.
 
+## The demo game
+
+[`demo/`](../demo) holds one small finished game, Bit Builder, made from the template and the short notes in [`demo/notes.md`](../demo/notes.md). It is a static folder with no build step:
+
+```bash
+python -m http.server 8771 --bind 127.0.0.1 --directory demo
+```
+
+Open <http://127.0.0.1:8771/>. To host it, serve the `demo/` folder.
+
+- `index.html` is the game. Edit it directly. Its notes block must match `notes.md`.
+- `katex/` is a local copy of KaTeX 0.16.47 (MIT), so the page makes no outside calls.
+- The AI tutor and the server sync are removed, because they need a key and a server. Settings says so. Progress stays in `localStorage` under `bit-builder-save`.
+- After any change to the content, run `node demo/check.js`. It works out every quiz, drag-game and generated answer a second way.
+
 ## Before committing
 
 - `git diff --cached --stat` shows no PDF, no `syllabus/` file and no built game.

@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bit Builder: binary numbers and logic gates</title>
+<meta name="description" content="A small study game about binary numbers and logic gates, built with the study guide skill.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>
+:root{--bg:#050505;--panel:#0e0e12;--panel2:#18181f;--line:#2c2c38;--text:#f3f3f7;--mute:#a0a0b0;--acc:#ff2e97;--acc2:#39ff88;--ok:#39ff88;--bad:#ff3b3b;--warn:#ffd23f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+header{display:flex;align-items:center;gap:14px;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header .xp{margin-left:auto;color:var(--warn);font-weight:600}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding:8px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{background:none;border:1px solid transparent;color:var(--mute);border-radius:8px;padding:5px 10px}
+nav button[aria-selected=true]{background:var(--panel2);color:var(--text);border-color:var(--line)}
+/* no header: the level tabs are one thin scrollable row, XP sits in the corner */
+nav{flex-wrap:nowrap;overflow-x:auto;padding:4px 150px 4px 10px;scrollbar-width:thin}
+nav button{white-space:nowrap;padding:3px 9px;font-size:13px}
+.xpchip{position:fixed;top:7px;right:10px;z-index:7;font-size:12px;font-weight:600;color:var(--warn);background:var(--bg);padding:2px 6px;border-radius:6px}
+/* ✅ Done tags on finished games */
+.card{position:relative}
+.donetag{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:var(--ok);background:#0a2b19;border:1px solid var(--ok);border-radius:99px;padding:1px 10px}
+.card-done{border-color:#1f7a4a}
+nav .done::after{content:" ✓";color:var(--ok)}
+main{max-width:1120px;margin:0 auto;padding:20px}
+[role=tabpanel]{display:none}[role=tabpanel].on{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+h2{margin:0 0 6px;font-size:21px}h3{margin:0 0 8px;font-size:16px}
+p{margin:6px 0}.muted{color:var(--mute)}.small{font-size:13px}
+.ref{display:inline-block;font-size:12px;padding:0 8px;border-radius:99px;background:var(--panel2);color:var(--acc);margin:0 4px 2px 0;border:1px solid var(--line)}
+button{font:inherit;color:inherit;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.primary{background:var(--acc);color:#000000;border-color:var(--acc);font-weight:600}
+input,select{font:inherit;color:var(--text);background:#000000;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+input[type=number]{width:90px}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:860px){.g2{grid-template-columns:1fr}}
+.chip{display:inline-flex;align-items:center;padding:5px 12px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;margin:3px;font-size:14px;line-height:1.35;text-align:left}
+.mathbox{background:#000000;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.texrow{margin:4px 0 10px}.tex-d{display:block;font-size:17px;overflow-x:auto}.tex .katex{color:#fff}
+.texsrc{display:block;font-size:11px;color:var(--mute);background:#000000;border-radius:6px;padding:3px 6px;margin-top:2px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.textbl td{text-align:left;vertical-align:middle;min-width:150px}
+.fig{margin:10px 0}.fig img{max-width:100%;border-radius:8px;background:#fff;display:block}.fig figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.chipf{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--warn);margin-left:6px}
+.layer .chipf{margin:2px 0 0}
+.chip.picked{outline:2px dashed var(--warn)}
+.chip.ok{border-color:var(--ok);background:#0a2b19}.chip.bad{border-color:var(--bad);background:#36140a}
+.ghost{position:fixed;pointer-events:none;z-index:100;opacity:.92;transform:rotate(-2deg) scale(1.04);box-shadow:0 10px 30px #000a;margin:0}
+.zone{min-height:54px;border:2px dashed var(--line);border-radius:12px;padding:6px;transition:border-color .15s,background .15s}
+.zone.hot{border-color:var(--acc);background:#ff2e971a}
+.zone.okz{border-color:var(--ok)}.zone.badz{border-color:var(--bad)}
+.pool{margin:8px 0;background:#000000}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.bin h4{margin:0 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+.msg{min-height:1.5em;margin-top:6px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.explain{background:#000000;border-left:3px solid var(--acc);padding:8px 12px;border-radius:6px;margin-top:8px}
+details{background:#000000;border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;color:var(--acc);font-weight:600}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid var(--line);padding:3px 9px;text-align:center}th{color:var(--mute);font-weight:600}
+code,pre,.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+pre{background:#000000;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;margin:6px 0}
+svg text{fill:var(--text);font-family:system-ui,sans-serif}
+.net{width:100%;height:auto;background:#000000;border-radius:10px;border:1px solid var(--line)}
+.layers{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.layer{min-width:150px;flex:1;background:#000000}
+.layer b{display:block}.layer .row{margin:4px 0}
+.eq{background:#000000;border-radius:8px;padding:8px 12px;max-height:460px;overflow:auto}
+.eq div{margin:2px 0;overflow-wrap:anywhere}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.stat div{background:#000000;border:1px solid var(--line);border-radius:10px;padding:6px 10px}.stat b{display:block;font-size:20px;color:var(--acc)}
+.grid{display:grid;gap:2px;position:relative;width:max-content}
+.cell{display:flex;align-items:center;justify-content:center;background:var(--panel2);border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:12px;user-select:none}
+.cell.padc{background:#000;color:#5a5a6a;box-shadow:inset 0 0 0 1px #3a3a48}
+.cell.sel{outline:2px solid var(--warn)}
+.cell.ok{background:#0a2b19}.cell.bad{background:#36140a}
+.win{position:absolute;border:3px solid var(--warn);border-radius:6px;background:#ffd23f22;pointer-events:none;transition:left .12s,top .12s}
+.gwrap{position:relative;touch-action:none;cursor:crosshair;display:inline-block}
+input.cellin{width:100%;height:100%;padding:0;text-align:center;font-size:12px;border-radius:4px}
+.reo{list-style:none;padding:0;margin:8px 0;max-width:560px}
+.reo li{display:flex;align-items:center;gap:10px;height:42px;margin-bottom:6px;padding:0 10px;background:var(--panel2);border:1px solid var(--line);border-radius:10px;transition:transform .15s;position:relative}
+.reo li.lift{transition:none;z-index:3;box-shadow:0 10px 28px #000a;border-color:var(--acc)}
+.reo li.ok{border-color:var(--ok)}.reo li.bad{border-color:var(--bad)}
+.grip{cursor:grab;touch-action:none;padding:2px 8px;font-size:16px;line-height:1}
+.qopt{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px}
+.qopt.ok{border-color:var(--ok);background:#0a2b19}.qopt.bad{border-color:var(--bad);background:#36140a}
+.fcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.fcard{background:#000000;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fcard .f{font-size:16px;margin:4px 0;color:#fff}
+.fcard h4{margin:0;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.04em}
+.cov td{text-align:left}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ok);color:#06140d;font-weight:700;padding:8px 18px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:200}
+#toast.show{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.handle{cursor:ns-resize}
+.bar{height:16px;background:var(--acc);border-radius:4px}
+.fb{margin:6px 0 0;padding-left:4px;list-style:none}.fb li{background:#000000;border-left:3px solid var(--bad);border-radius:6px;padding:6px 10px;margin:4px 0}
+.hintbox{background:#2a2406;border-left:3px solid var(--warn);border-radius:6px;padding:6px 10px;margin-top:6px}
+details.guide{background:#1a0a13;border:1px solid #6b1d45;border-radius:14px;padding:10px 16px;margin:0 0 16px}
+details.guide summary{font-size:15px}details.guide ul{margin:6px 0;padding-left:20px}details.guide li{margin:3px 0}
+.hints li{background:#2a2406;border-radius:6px;padding:4px 8px;margin:4px 0}
+.systbl td,.systbl th{font-size:13px}.systbl td:first-child{white-space:nowrap}
+.wtbls{display:flex;gap:14px;flex-wrap:wrap}.wtbls table td{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+table.mdt{border-collapse:collapse;margin:4px 0;white-space:normal;font-size:14px;width:100%}table.mdt th,table.mdt td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}table.mdt th{background:var(--panel2)}
+.concepts td:first-child{font-weight:600;white-space:nowrap}.concepts td{text-align:left}
+main{padding-bottom:80px}
+nav{scroll-padding-inline:10px 160px}
+/* neon: pink = action, green = success/AI; glow only on what's active */
+nav button[aria-selected=true]{color:var(--acc);border-color:var(--acc);box-shadow:0 0 10px #ff2e9755}
+button.primary{box-shadow:0 0 14px #ff2e9766}button.primary:hover{box-shadow:0 0 20px #ff2e97aa}
+.card{border-color:#24242e}.card:hover{border-color:#3a3a48}
+h2{color:#fff;text-shadow:0 0 18px #ff2e9744}
+.donetag{box-shadow:0 0 8px #39ff8855}
+:focus-visible{outline-color:var(--acc2)}
+@media (prefers-reduced-motion:reduce){.reo li,.win,.zone,#toast{transition:none}}
+/* ---- nothing may overflow its container, at any width or zoom ---- */
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+main{width:100%;min-width:0}
+.card,.fcard,.zone,.bin,details,.explain,.hintbox,.tq,.qtext,.msg,.fb li{min-width:0;overflow-wrap:anywhere}
+.chip{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.qopt{white-space:normal;overflow-wrap:anywhere;height:auto}
+img,svg,video,canvas{max-width:100%;height:auto}
+pre{max-width:100%;white-space:pre-wrap}
+code{overflow-wrap:anywhere}
+.card table:not(.mdt),.qtext table,.explain table,details table:not(.mdt){display:block;max-width:100%;overflow-x:auto}
+table.mdt{table-layout:auto;display:block;max-width:100%;overflow-x:auto}table.mdt>tbody{display:table;width:100%}.mdt td,.mdt th{overflow-wrap:anywhere}
+.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{max-width:100%}
+.tex-d{max-width:100%}
+.bins{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.fcards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.stat{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.reo{max-width:100%}.reo li{height:auto;min-height:42px;padding:6px 10px}.reo li span{min-width:0;overflow-wrap:anywhere}
+.row{min-width:0}.row>*{max-width:100%}
+input,select,textarea{max-width:100%}
+@media (max-width:560px){main{padding:12px 10px 80px}.card{padding:12px}details.guide{padding:10px 12px}h2{font-size:19px}.bins{grid-template-columns:1fr}}
+
+/* ---- legibility ---- */
+body{font-size:16px;line-height:1.6}
+.small{font-size:14px}.ref{font-size:13px}.muted{color:#b4b4c4}
+th{color:#c8c8d6}
+nav button{font-size:14px}
+.donetag{font-size:13px}
+.texsrc{font-size:12px}
+.concepts td:first-child{white-space:normal;min-width:7em}
+.systbl td:first-child{white-space:normal}
+.xpchip{box-shadow:-22px 0 14px -4px var(--bg)}
+/* ---- added for this game ---- */
+[hidden]{display:none!important}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;max-width:560px;margin:10px 0}
+.bits button{display:flex;flex-direction:column;align-items:center;padding:6px 0;line-height:1.3}.bits small{font-size:13px;color:#b4b4c4}.bits b{font-size:22px}
+button[aria-pressed=true]{border-color:var(--ok);background:#0a2b19}
+.bitbtn{min-width:76px;font-family:ui-monospace,Consolas,monospace}
+.tt{max-width:260px}.tt tr.hot td{background:#0a2b19;color:var(--ok);font-weight:700}
+.notes{font-family:inherit;font-size:14px;overflow-wrap:anywhere}
+input[type=number]{width:120px}
+.demotag{position:fixed;right:12px;bottom:12px;z-index:60;font-size:13px;color:#c8c8d6;background:var(--panel2);border-radius:99px;padding:3px 12px}
+.xpchip{right:0;top:0;padding:9px 14px 5px 6px}
+.systbl td{font-size:15px}
+@media (max-width:760px){main{padding-bottom:20px}.demotag{position:static;display:block;margin:0 auto 20px}}
+</style>
+</head>
+<body>
+<h1 class="sr">Bit Builder: binary numbers and logic gates</h1>
+<nav role="tablist" aria-label="Levels" id="tabs"></nav>
+<span class="xpchip" id="xp" title="XP and badges"></span>
+<main id="main"></main>
+<button class="demotag" type="button" onclick="show('start',true)" title="What is and is not in this demo">Demo · sample notes</button>
+<div id="toast" aria-hidden="true"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+<!-- The notes this game was made from (same text as notes.md) -->
+<script type="text/plain" id="syllabus">
+# Binary numbers and logic gates
+
+Short revision notes, written for this demo. Conventions: a small ₂ marks a binary
+number and ₁₆ a hexadecimal one. A · B means A AND B, A + B means A OR B,
+A ⊕ B means A XOR B, and ¬A means NOT A.
+
+## Topic 1. Binary numbers
+
+- A bit is one binary digit, 0 or 1. Four bits are a nibble and eight bits are a byte.
+- Each place is worth twice the place to its right: … 16, 8, 4, 2, 1.
+- The leftmost bit is worth the most (most significant bit, MSB). The rightmost bit is
+  worth 1 (least significant bit, LSB). A number is odd exactly when its LSB is 1.
+- Binary to decimal: add the place values that have a 1 under them.
+- Decimal to binary: divide by 2 again and again, note each remainder, stop when the
+  quotient is 0, then read the remainders from last to first.
+- n bits can hold 2^n different values. Without a sign that is 0 up to 2^n − 1.
+- One hexadecimal digit stands for exactly four bits. A to F stand for 10 to 15.
+- Adding: 1 + 1 = 10₂, so write 0 and carry 1. If the answer needs more bits than there
+  is room for, that is overflow.
+
+Worked example: 13 ÷ 2 = 6 r 1, 6 ÷ 2 = 3 r 0, 3 ÷ 2 = 1 r 1, 1 ÷ 2 = 0 r 1.
+Read upwards: 1101₂. Check: 8 + 4 + 1 = 13.
+
+## Topic 2. Logic gates
+
+- A gate takes bits in and gives one bit out. A truth table lists the output for every
+  possible input. With n inputs it has 2^n rows.
+- NOT flips its one input.
+- AND gives 1 only when both inputs are 1.
+- OR gives 1 when at least one input is 1.
+- XOR gives 1 when the two inputs are different.
+- NAND is AND followed by NOT. NOR is OR followed by NOT.
+- NAND can build every other gate, so it is called universal. NOR can too.
+
+## Topic 3. Putting gates together
+
+- A Boolean expression describes a circuit. Two expressions are equal when their truth
+  tables match on every row.
+- De Morgan's laws: ¬(A · B) = ¬A + ¬B, and ¬(A + B) = ¬A · ¬B.
+- A half adder adds two bits. Sum = A ⊕ B and carry = A · B.
+- A full adder adds three bits: A, B and the carry in. Its sum is 1 when an odd number of
+  them are 1. Its carry out is 1 when at least two of them are 1.
+- A chain of full adders, each passing its carry to the next, adds longer numbers. This is
+  a ripple-carry adder.
+
+## Practice questions
+
+1. Write 10110₂ in decimal.
+2. Write 45 in binary.
+3. Add 1011₂ and 0110₂. Does the answer fit in four bits?
+4. Complete the truth tables of AND, OR, XOR, NAND and NOR for two inputs.
+5. Use a truth table to show that ¬(A · B) = ¬A + ¬B.
+6. Which gates make the sum and the carry of a half adder, and why?
+</script>
+<script src="katex/katex.min.js"></script>
+
+<script>
+// ================= helpers =================
+const $=(s,r=document)=>r.querySelector(s);
+function h(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(k==='html')e.innerHTML=v;else e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(k=>k!=null&&k!==false));return e}
+const sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const fmt=(v,d=4)=>!isFinite(v)?(isNaN(v)?'NaN':(v>0?'∞':'−∞')):(Math.abs(v)>=1e5||(Math.abs(v)<1e-4&&v!==0))?v.toExponential(3):String(+v.toFixed(d));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function say(t){$('#live').textContent=t}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1600);say(t)}
+
+// ================= progress =================
+// Everything you do is kept in SAVE, in this browser only.
+const SAVE_KEY='bit-builder-save';
+let SAVE={};try{SAVE=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}')||{}}catch{}
+SAVE.badges??={};
+let P=SAVE.badges,saveT=0;
+function touch(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE))}catch{}},400)}
+function store(section,key,val){(SAVE[section]??={})[key]=JSON.parse(JSON.stringify(val));touch()}
+function save(){SAVE.badges=P;touch()}
+function win(id){if(!P[id]){P[id]=1;save();toast('🏅 +10 XP · badge earned')}updXP()}
+function updXP(){const n=Object.keys(P).length;$('#xp').textContent=`⭐ ${n*10} XP · ${n}/${TOTAL_BADGES}`;updDone();
+  for(const t of TABS){const b=$('#tab-'+t.id);if(b&&t.badges)b.classList.toggle('done',t.badges.every(x=>P[x]))}}
+// ✅ Done tags: each game shows whether its badge is earned, so you can see what's left; ON_PROGRESS hooks refresh other ticks
+const DONE=[],ON_PROGRESS=[];
+const markDone=(el,id)=>DONE.push([el,id]);
+function updDone(){for(const[el,id]of DONE){if(!el.isConnected)continue;const c=el.closest('.card')||el,on=!!P[id];c.classList.toggle('card-done',on);
+  const tag=c.querySelector(':scope > .donetag');if(on&&!tag)c.prepend(h('span',{class:'donetag'},'✅ Done'));else if(!on&&tag)tag.remove()}
+ ON_PROGRESS.forEach(f=>f())}
+// "Reset all progress" is on the Settings page
+const resetAll=()=>{if(confirm('Reset all progress (badges, answers, placements and quiz)?')){SAVE={badges:{}};clearTimeout(saveT);try{localStorage.setItem(SAVE_KEY,JSON.stringify(SAVE))}catch{}location.reload()}};
+
+// ================= drag engine (pointer = mouse + touch; click/Enter fallback) =================
+let D=null,picked=null,R=null;
+function draggable(el,data){
+  el.addEventListener('pointerdown',e=>{if(e.button)return;D={el,data,x:e.clientX,y:e.clientY,started:false}});
+  el.addEventListener('click',e=>{if(el._dragged){el._dragged=false;return}e.stopPropagation();pick(el,data)});
+}
+document.addEventListener('pointermove',e=>{
+  if(!D)return;
+  if(!D.started){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<5)return;D.started=true;unpick();
+    const r=D.el.getBoundingClientRect();D.ox=D.x-r.left;D.oy=D.y-r.top;D.g=D.el.cloneNode(true);D.g.classList.add('ghost');D.g.style.width=r.width+'px';document.body.append(D.g);D.el.style.opacity=.35}
+  D.g.style.left=e.clientX-D.ox+'px';D.g.style.top=e.clientY-D.oy+'px';
+  const z=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');
+  if(z!==D.z){D.z?.classList.remove('hot');z?.classList.add('hot');D.z=z}
+});
+function endDrag(){if(!D)return;D.z?.classList.remove('hot');D.g?.remove();D.el.style.opacity='';D=null}
+document.addEventListener('pointerup',()=>{if(!D)return;const d=D;if(!d.started){D=null;return}d.el._dragged=true;setTimeout(()=>d.el._dragged=false);endDrag();if(d.z)d.z._drop(d.data)});
+document.addEventListener('pointercancel',endDrag);
+function pick(el,data){if(picked?.el===el){unpick();return}unpick();picked={el,data};el.classList.add('picked');el.setAttribute('aria-pressed','true');say('Picked up. Click or press Enter on a drop box. Esc cancels.')}
+function unpick(){if(picked){picked.el.classList.remove('picked');picked.el.removeAttribute('aria-pressed');picked=null}}
+function zone(el,fn,label){el.dataset.drop=1;el._drop=fn;el.tabIndex=0;el.setAttribute('role','button');if(label)el.setAttribute('aria-label','Drop box: '+label);
+  el.addEventListener('click',e=>{if(picked&&!e.target.closest('.chip,button,input,select')){const d=picked.data;unpick();fn(d)}});
+  el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&picked&&e.target===el){e.preventDefault();const d=picked.data;unpick();fn(d)}});
+}
+
+// ================= sort game (drag chips into boxes) =================
+function sortGame(cfg){
+  const root=h('div',{class:'sortgame'});root._cfg=cfg; // exposed for the console self-test
+  let place={},sets=Object.fromEntries(cfg.bins.map(b=>[b.id,[]]));
+  const item=id=>cfg.items.find(i=>i.id===id);
+  { // restore saved placements (ignoring ids that no longer exist)
+    const sv=cfg.noSave?null:SAVE.games?.[cfg.id],ids=new Set(cfg.items.map(i=>i.id)),bids=new Set(cfg.bins.map(b=>b.id));
+    if(sv?.place)for(const[k,v]of Object.entries(sv.place))if(ids.has(k)&&bids.has(v))place[k]=v;
+    if(sv?.sets)for(const[k,v]of Object.entries(sv.sets))if(bids.has(k))sets[k]=v.filter(x=>ids.has(x));}
+  // any change clears the "checked" flag; Check sets it, so the marks come back after a reload only while they're still true
+  const persist=()=>{if(!cfg.noSave)store('games',cfg.id,cfg.clone?{sets,checked:false}:{place,checked:false})};
+  const pool=h('div',{class:'zone pool'}),binsEl=h('div',{class:'bins'}),msg=h('div',{class:'msg',role:'status'});
+  const exp=cfg.explain?h('div',{class:'explain',hidden:true,html:cfg.explain}):null;
+  zone(pool,d=>{if(d.g!==cfg.id)return;if(cfg.clone){if(d.from)sets[d.from]=sets[d.from].filter(x=>x!==d.it)}else delete place[d.it];persist();render()},'palette');
+  function chip(it,from){const c=h('button',{class:'chip',type:'button','data-it':it.id,html:it.t});draggable(c,{g:cfg.id,it:it.id,from});return c}
+  function drop(d,b){if(d.g!==cfg.id)return;
+    if(cfg.clone){if(d.from)sets[d.from]=sets[d.from].filter(x=>x!==d.it);if(!sets[b.id].includes(d.it))sets[b.id].push(d.it)}
+    else{if(b.cap){const occ=cfg.items.filter(i=>place[i.id]===b.id&&i.id!==d.it);if(occ.length>=b.cap)delete place[occ[0].id]}place[d.it]=b.id}
+    persist();render()}
+  function render(){msg.textContent='';msg.className='msg';fb.replaceChildren();
+    pool.replaceChildren(h('div',{class:'small muted'},cfg.clone?'Palette (drag copies out; drag a placed chip back here to remove it)':'Chips'),...cfg.items.filter(i=>cfg.clone||!place[i.id]).map(i=>chip(i,null)));
+    binsEl.replaceChildren(...cfg.bins.map(b=>{const z=h('div',{class:'zone bin'},h('h4',{html:b.label}));
+      const ids=cfg.clone?sets[b.id]:cfg.items.filter(i=>place[i.id]===b.id).map(i=>i.id);z.append(...ids.map(id=>chip(item(id),b.id)));zone(z,d=>drop(d,b),b.label.replace(/<[^>]+>/g,''));return z}))}
+  const fb=h('ul',{class:'fb'}),hintEl=h('div',{class:'hintbox',hidden:true,role:'status'});
+  const plain=s=>String(s).replace(/<[^>]+>/g,'');
+  const binOf=id=>cfg.bins.find(b=>b.id===id);
+  const binDesc=b=>b.desc||plain(b.label);
+  // which items/bins are still wrong (used by Check and by Hint)
+  function problems(){const out=[];
+    if(cfg.clone){for(const b of cfg.bins){const s=sets[b.id],ok=[...b.answer,...(b.optional||[])];
+      for(const x of s)if(!ok.includes(x))out.push({type:'extra',b,it:item(x)});
+      const miss=b.answer.filter(a=>!s.includes(a)).length;if(miss)out.push({type:'missing',b,n:miss})}}
+    else for(const it of cfg.items){const p=place[it.id]||null,want=it.bin==null?[null]:[].concat(it.bin);if(want.includes(p))continue;
+      out.push({type:p==null?'unplaced':it.bin==null?'distractor':'wrong',it,b:p&&binOf(p)})}
+    return out}
+  function check(restoring){if(restoring!==true&&!cfg.noSave)store('games',cfg.id,cfg.clone?{sets,checked:true}:{place,checked:true});hintEl.hidden=true;let good=0,total=0;
+    if(cfg.clone){cfg.bins.forEach((b,bi)=>{const s=sets[b.id],ok=[...b.answer,...(b.optional||[])];total++;
+      const right=b.answer.every(a=>s.includes(a))&&s.every(x=>ok.includes(x));if(right)good++;
+      const z=binsEl.children[bi];z.classList.toggle('okz',right);z.classList.toggle('badz',!right);
+      z.querySelectorAll('.chip').forEach(c=>c.classList.add(ok.includes(c.dataset.it)?'ok':'bad'))})}
+    else{for(const it of cfg.items){total++;const p=place[it.id]||null,want=it.bin==null?[null]:[].concat(it.bin),right=want.includes(p);if(right)good++;
+      const c=root.querySelector(`.bin .chip[data-it="${it.id}"]`);if(c)c.classList.add(right?'ok':'bad')}}
+    const all=good===total,pr=problems();msg.className='msg '+(all?'ok':'bad');
+    msg.textContent=all?`Perfect! ${good}/${total} correct.`:`${good}/${total} correct${cfg.clone?' boxes':''}. Here's what went wrong:`;
+    const unplaced=pr.filter(p=>p.type==='unplaced').length;
+    fb.replaceChildren(...pr.filter(p=>p.type!=='unplaced').map(p=>h('li',{html:
+      p.type==='wrong'?`❌ <b>${p.it.t}</b> doesn't belong in “${plain(p.b.label)}”. That box means: ${binDesc(p.b)} <br><span class="muted">What this chip is:</span> ${p.it.why||''}`:
+      p.type==='distractor'?`❌ <b>${p.it.t}</b> shouldn't be in “${plain(p.b.label)}” (or any box). ${p.it.why||''}`:
+      p.type==='extra'?`❌ <b>${p.it.t}</b> doesn't fit “${plain(p.b.label)}”. The rows in that box ${binDesc(p.b)} <br><span class="muted">But:</span> ${p.it.why||''}`:
+      `➕ “${plain(p.b.label)}” is still missing ${p.n} chip${p.n>1?'s':''}. ${p.b.hint||''}`})),
+      unplaced?h('li',{},`⬜ ${unplaced} chip${unplaced>1?'s are':' is'} still in the palette.`):'');
+    if(all)win(cfg.id)}
+  function hint(){const pr=problems();hintEl.hidden=false;if(!pr.length){hintEl.innerHTML='💡 Everything looks right. Press Check!';return}
+    const p=pr.find(x=>x.type!=='unplaced')||pr[0];
+    hintEl.innerHTML='💡 '+(p.type==='missing'?`“${plain(p.b.label)}”: ${p.b.hint||binDesc(p.b)}`:p.type==='extra'?`Look again at “${plain(p.b.label)}”: one chip in there doesn't fit. ${p.b.hint||''}`:
+      `Think about <b>${p.it.t}</b>: ${p.it.hint||cfg.hint||p.it.why||'what is it, and which box\'s description matches it?'}`+(p.type==='distractor'?' Does it really belong in any box?':''))}
+  root.append(cfg.prompt?h('p',{html:cfg.prompt}):'',pool,binsEl,
+    h('div',{class:'row'},h('button',{class:'primary',onclick:check},'Check'),h('button',{onclick:hint},'💡 Hint'),h('button',{onclick:()=>{place={};sets=Object.fromEntries(cfg.bins.map(b=>[b.id,[]]));cfg.items=shuffle(cfg.items);fb.replaceChildren();hintEl.hidden=true;persist();render()}},'Reset'),
+      exp?h('button',{onclick:()=>exp.hidden=!exp.hidden},'Reveal answer (spoiler)'):null),hintEl,msg,fb,exp||'');
+  cfg.items=shuffle(cfg.items);render();BADGES.add(cfg.id);markDone(root,cfg.id);
+  if(!cfg.noSave&&SAVE.games?.[cfg.id]?.checked)check(true); // re-show last check's ✅/❌ marks
+  return root;
+}
+
+// ================= reorderable list (grip, lift, others slide, Esc cancels, Up/Down keys) =================
+function reorderGame(cfg){
+  const n=cfg.items.length;let order;do{order=shuffle([...Array(n).keys()])}while(order.every((k,i)=>k===i));
+  const sv=SAVE.order?.[cfg.id];if(Array.isArray(sv)&&sv.length===n&&[...sv].sort((a,b)=>a-b).every((k,i)=>k===i))order=sv;
+  const ol=h('ol',{class:'reo'}),msg=h('div',{class:'msg',role:'status'});
+  function render(focusAt){ol.replaceChildren(...order.map((k,i)=>h('li',{},h('button',{class:'grip',type:'button','aria-label':`Move "${cfg.items[k]}", position ${i+1} of ${n}. Use Up and Down arrows.`},'⠿'),h('span',{},cfg.items[k]))));
+    if(focusAt!=null)ol.children[focusAt]?.querySelector('.grip').focus();msg.textContent='';msg.className='msg';fb.replaceChildren()}
+  function move(i,t){const[k]=order.splice(i,1);order.splice(t,0,k);store('order',cfg.id,order);store('checks',cfg.id,false);render(t)}
+  ol.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g||e.button)return;e.preventDefault();const li=g.closest('li'),rows=[...ol.children],i=rows.indexOf(li);
+    const step=rows.length>1?rows[1].offsetTop-rows[0].offsetTop:li.offsetHeight;R={li,rows,i,t:i,y0:e.clientY,step,cancel(){rows.forEach(r=>{r.style.transform='';r.classList.remove('lift')});R=null}};li.classList.add('lift');g.setPointerCapture(e.pointerId)});
+  ol.addEventListener('pointermove',e=>{if(!R||!ol.contains(R.li))return;const dy=e.clientY-R.y0;R.li.style.transform=`translateY(${dy}px)`;R.t=clamp(R.i+Math.round(dy/R.step),0,n-1);
+    R.rows.forEach((r,j)=>{if(r!==R.li)r.style.transform=(j>R.i&&j<=R.t)?`translateY(${-R.step}px)`:(j<R.i&&j>=R.t)?`translateY(${R.step}px)`:''})});
+  const up=()=>{if(!R||!ol.contains(R.li))return;const{i,t}=R;R.cancel();move(i,t)};
+  ol.addEventListener('pointerup',up);ol.addEventListener('lostpointercapture',up);
+  ol.addEventListener('keydown',e=>{const g=e.target.closest('.grip');if(!g)return;const i=[...ol.children].indexOf(g.closest('li'));
+    if(e.key==='ArrowUp'&&i>0){e.preventDefault();move(i,i-1)}if(e.key==='ArrowDown'&&i<n-1){e.preventDefault();move(i,i+1)}
+    if(e.key==='Home'&&i>0){e.preventDefault();move(i,0)}if(e.key==='End'&&i<n-1){e.preventDefault();move(i,n-1)}});
+  const fb=h('ul',{class:'fb'}),hintEl=h('div',{class:'hintbox',hidden:true,role:'status'}),exp=cfg.explain?h('div',{class:'explain',hidden:true,html:cfg.explain}):null;
+  const same=(k,i)=>cfg.items[k].trim()===cfg.items[i].trim(); // identical rows (e.g. two "Pooling layer"s) are interchangeable
+  function check(restoring){if(restoring!==true)store('checks',cfg.id,true);hintEl.hidden=true;let good=0;const wrong=[];[...ol.children].forEach((li,i)=>{const r=same(order[i],i);if(r)good++;else wrong.push(order[i]);li.classList.add(r?'ok':'bad')});const all=good===n;msg.className='msg '+(all?'ok':'bad');
+    msg.textContent=all?'Perfect order!':`${good}/${n} in the right position. Why the red ones are out of place:`;
+    fb.replaceChildren(...wrong.map(k=>h('li',{html:`❌ <b>${cfg.items[k]}</b>: ${cfg.whys?.[k]||''}`})));if(all)win(cfg.id)}
+  function hint(){hintEl.hidden=false;const k=order.find((k,i)=>!same(k,i));hintEl.innerHTML=k==null?'💡 Looks right. Press Check!':`💡 Think about <b>${cfg.items[k]}</b>: ${cfg.whys?.[k]||'what has to exist before it can happen?'}`}
+  render();BADGES.add(cfg.id);markDone(ol,cfg.id);
+  if(SAVE.checks?.[cfg.id])check(true);
+  return h('div',{},cfg.prompt?h('p',{html:cfg.prompt}):null,h('p',{class:'small muted'},'Drag the ⠿ grip (mouse or touch). Keyboard: focus a grip, then ↑/↓ (Home/End). Esc cancels a drag.'),ol,
+    h('div',{class:'row'},h('button',{class:'primary',onclick:check},'Check'),h('button',{onclick:hint},'💡 Hint'),exp?h('button',{onclick:()=>exp.hidden=!exp.hidden},'Reveal answer (spoiler)'):null),hintEl,msg,fb,exp);
+}
+
+// ================= TABS =================
+const BADGES=new Set();let TOTAL_BADGES=0;
+const TABS=[
+ {id:'start',t:'🏁 Start'},{id:'binary',t:'1 · Binary numbers'},{id:'gates',t:'2 · Logic gates'},{id:'circuits',t:'3 · Putting gates together'},
+ {id:'formulas',t:'📐 Formulas'},{id:'glossary',t:'📖 Glossary'},{id:'quiz',t:'🎯 Quiz'},{id:'settings',t:'⚙️ Settings'}];
+const nav=$('#tabs'),main=$('#main');
+TABS.forEach(t=>{nav.append(h('button',{role:'tab',id:'tab-'+t.id,'aria-controls':'p-'+t.id,'aria-selected':'false',tabindex:'-1',onclick:()=>show(t.id)},t.t));main.append(h('section',{role:'tabpanel',id:'p-'+t.id,'aria-labelledby':'tab-'+t.id}))});
+let cur='start';
+function show(id,focus){cur=id;TABS.forEach(t=>{const on=t.id===id,b=$('#tab-'+t.id);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('#p-'+t.id).classList.toggle('on',on)});if(focus)$('#tab-'+id).focus();$('#tab-'+id).scrollIntoView({block:'nearest',inline:'nearest'});history.replaceState(null,'','#'+id);window.scrollTo(0,0)}
+nav.addEventListener('keydown',e=>{const i=TABS.findIndex(t=>t.id===cur);let j=null;if(e.key==='ArrowRight')j=(i+1)%TABS.length;if(e.key==='ArrowLeft')j=(i-1+TABS.length)%TABS.length;if(e.key==='Home')j=0;if(e.key==='End')j=TABS.length-1;if(j!=null){e.preventDefault();show(TABS[j].id,true)}});
+const P_=id=>$('#p-'+id);
+const card=(...k)=>h('div',{class:'card'},...k);
+const refs=(...r)=>r.map(x=>h('span',{class:'ref'},x));
+const model=(title,html)=>h('details',{},h('summary',{},title),h('div',{html}));
+
+// ==== DATA AND MATHS (checked by check.js) ====
+const TOPIC={T1:'Topic 1 · Binary numbers',T2:'Topic 2 · Logic gates',T3:'Topic 3 · Putting gates together'};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),oneOf=a=>a[rnd(0,a.length-1)];
+const bin=(n,w=0)=>n.toString(2).padStart(w,'0');
+const places=n=>[...bin(n)].map((d,i,a)=>+d*2**(a.length-1-i)).filter(Boolean).join(' + ');
+const GATE={AND:(a,b)=>a&b,OR:(a,b)=>a|b,XOR:(a,b)=>a^b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),NOT:a=>1-a};
+const RULE={AND:'gives 1 only when both inputs are 1.',OR:'gives 1 when at least one input is 1.',XOR:'gives 1 when the two inputs are different.',NAND:'is AND followed by NOT, so it gives 0 only when both inputs are 1.',NOR:'is OR followed by NOT, so it gives 1 only when both inputs are 0.',NOT:'flips its one input.'};
+const G2=['AND','OR','XOR','NAND','NOR'],ROWS=[[0,0],[0,1],[1,0],[1,1]];
+
+// Drag games. Every item has a why.
+const SAME_NUMBER={5:['101₂','0101₂','4 + 1'],10:['1010₂','8 + 2','A₁₆'],12:['1100₂','8 + 4','C₁₆'],none:['1011₂']};
+const EQUAL={'¬(A · B)':['¬A + ¬B','A NAND B'],'¬(A + B)':['¬A · ¬B','A NOR B'],'A ⊕ B':['A · ¬B + ¬A · B'],'A':['A · A','A + 0','A + A · B'],none:['A + ¬A']};
+const EXPR={'¬(A · B)':(a,b)=>!(a&&b),'¬(A + B)':(a,b)=>!(a||b),'A ⊕ B':(a,b)=>a!=b,'A':a=>a,'¬A + ¬B':(a,b)=>!a||!b,'A NAND B':(a,b)=>!(a&&b),'¬A · ¬B':(a,b)=>!a&&!b,'A NOR B':(a,b)=>!(a||b),'A · ¬B + ¬A · B':(a,b)=>(a&&!b)||(!a&&b),'A · A':a=>a&&a,'A + 0':a=>a||0,'A + A · B':(a,b)=>a||(a&&b),'A + ¬A':a=>a||!a};
+const table=f=>ROWS.map(([a,b])=>+!!f(a,b)).join(' ');
+
+// Generated questions. make() picks numbers; rows(v) gives [question, answer, tolerance, hint]; work(v) shows the method.
+const FRESH={
+ 'fresh-binary':{
+  make:()=>({n:rnd(17,63),m:rnd(20,63),x:rnd(17,255),k:rnd(3,10),a:rnd(5,15),b:rnd(5,15)}),
+  rows:v=>[
+   [`Write ${bin(v.n)}₂ in decimal.`,v.n,0,'Not yet. Label the places 1, 2, 4, 8, … from the right and add only the ones with a 1 under them.'],
+   [`Write ${v.m} in binary.`,+bin(v.m),0,'Not yet. Check that every remainder is noted, and that you read them from last to first.'],
+   [`Write ${v.x.toString(16).toUpperCase()}₁₆ in decimal.`,v.x,0,'Not yet. The left hex digit counts sixteens and the right one counts ones. A to F are 10 to 15.'],
+   [`How many different values can ${v.k} bits hold?`,2**v.k,0,'Not yet. Each extra bit doubles the count. Remember that zero is one of the values.'],
+   [`${bin(v.a,4)}₂ + ${bin(v.b,4)}₂ = ? (answer in binary)`,+bin(v.a+v.b),0,'Not yet. Work from the right. In each column 1 + 1 leaves 0 and carries 1. A carry may have been missed.']],
+  work:v=>`<ol><li>${bin(v.n)}₂ = ${places(v.n)} = <b>${v.n}</b></li><li>${halve(v.m).map(([q,r,d])=>`${d} ÷ 2 = ${q} r ${r}`).join(', ')}. Read the remainders backwards: <b>${bin(v.m)}₂</b></li><li>${v.x>>4} × 16 + ${v.x&15} = <b>${v.x}</b></li><li>2 multiplied by itself ${v.k} times = <b>${2**v.k}</b></li><li>${v.a} + ${v.b} = ${v.a+v.b}, which is <b>${bin(v.a+v.b)}₂</b></li></ol>`},
+ 'fresh-gates':{
+  make:()=>({a:rnd(0,1),b:rnd(0,1),c:rnd(0,1),g:oneOf(G2),h:oneOf(G2),t:oneOf(G2),k:rnd(3,6)}),
+  rows:v=>[
+   [`A = ${v.a}, B = ${v.b}. What is A ${v.g} B?`,GATE[v.g](v.a,v.b),0,`Not yet. ${v.g} ${RULE[v.g]}`],
+   [`Same A and B, and C = ${v.c}. What is (A ${v.g} B) ${v.h} C?`,GATE[v.h](GATE[v.g](v.a,v.b),v.c),0,`Not yet. Do the bracket first; an earlier value may be wrong. ${v.h} ${RULE[v.h]}`],
+   [`On how many of its 4 truth table rows does ${v.t} give 1?`,ROWS.filter(r=>GATE[v.t](...r)).length,0,`Not yet. Write out the rows 00, 01, 10 and 11. ${v.t} ${RULE[v.t]}`],
+   [`How many rows does a truth table with ${v.k} inputs have?`,2**v.k,0,'Not yet. Each extra input doubles the number of rows.']],
+  work:v=>{const p=GATE[v.g](v.a,v.b);return`<ol><li>${v.g} ${RULE[v.g]} So ${v.a} ${v.g} ${v.b} = <b>${p}</b></li><li>The bracket is ${p}, so ${p} ${v.h} ${v.c} = <b>${GATE[v.h](p,v.c)}</b></li><li>Outputs for 00, 01, 10, 11 are ${table(GATE[v.t])}, so <b>${ROWS.filter(r=>GATE[v.t](...r)).length}</b></li><li>2 multiplied by itself ${v.k} times = <b>${2**v.k}</b></li></ol>`}},
+ 'fresh-adder':{
+  make:()=>({a:rnd(0,1),b:rnd(0,1),c:rnd(0,1),p:rnd(3,15),q:rnd(3,15)}),
+  rows:v=>[
+   [`Full adder: A = ${v.a}, B = ${v.b}, carry in = ${v.c}. Sum bit?`,(v.a+v.b+v.c)%2,0,'Not yet. Count the 1s going in. Is the count odd or even?'],
+   ['Same full adder. Carry out?',+(v.a+v.b+v.c>1),0,'Not yet. The carry needs at least two 1s among the three inputs.'],
+   [`${bin(v.p,4)}₂ + ${bin(v.q,4)}₂ = ? (answer in binary)`,+bin(v.p+v.q),0,'Not yet. Treat each column as a full adder and pass its carry to the next column on the left.'],
+   ['Does that answer fit in 4 bits? Type 1 for yes or 0 for no.',+(v.p+v.q<16),0,'Not yet. What is the biggest number four bits can hold?']],
+  work:v=>`<ol><li>${v.a} + ${v.b} + ${v.c} = ${v.a+v.b+v.c}, an ${(v.a+v.b+v.c)%2?'odd':'even'} count, so the sum bit is <b>${(v.a+v.b+v.c)%2}</b></li><li>${v.a+v.b+v.c>1?'At least two':'Fewer than two'} inputs are 1, so the carry out is <b>${+(v.a+v.b+v.c>1)}</b></li><li>${v.p} + ${v.q} = ${v.p+v.q}, which is <b>${bin(v.p+v.q)}₂</b></li><li>Four bits hold 0 to 15. ${v.p+v.q} ${v.p+v.q<16?'fits: <b>1</b>':'does not fit, so it overflows: <b>0</b>'}</li></ol>`}};
+// repeated division: [quotient, remainder, number that was halved]
+const halve=n=>{const s=[];while(n){s.push([n>>1,n&1,n]);n>>=1}return s};
+
+const FORMULAS=[
+ ['Binary','Place value','\\text{value}=\\sum_{i=0}^{n-1} b_i\\,2^i','Bit 0 is the rightmost one. Only places holding a 1 add anything.'],
+ ['Binary','Number of values','2^n','How many different patterns n bits can hold.'],
+ ['Binary','Largest value','2^n-1','One less than the count, because counting starts at 0. Unsigned numbers only.'],
+ ['Gates','De Morgan (AND)','\\overline{A\\cdot B}=\\overline{A}+\\overline{B}','Break the bar and swap AND for OR.'],
+ ['Gates','De Morgan (OR)','\\overline{A+B}=\\overline{A}\\cdot\\overline{B}','Break the bar and swap OR for AND.'],
+ ['Gates','XOR from basic gates','A\\oplus B=A\\cdot\\overline{B}+\\overline{A}\\cdot B','One input is 1 and the other is 0.'],
+ ['Adders','Half adder sum','S=A\\oplus B','1 when exactly one input is 1.'],
+ ['Adders','Half adder carry','C=A\\cdot B','1 only when both inputs are 1.'],
+ ['Adders','Full adder sum','S=A\\oplus B\\oplus C_{in}','1 when an odd number of inputs are 1.'],
+ ['Adders','Full adder carry','C_{out}=A\\cdot B+C_{in}\\cdot(A\\oplus B)','1 when at least two inputs are 1.']];
+
+const GLOSS=[
+ ['Bit','One binary digit: 0 or 1.','T1'],['Nibble','A group of four bits.','T1'],['Byte','A group of eight bits.','T1'],['Place value','What a digit is worth because of its position.','T1'],
+ ['Most significant bit (MSB)','The leftmost bit, worth the most.','T1'],['Least significant bit (LSB)','The rightmost bit, worth 1. It tells you whether the number is odd.','T1'],['Hexadecimal','Base 16. Each digit stands for exactly four bits.','T1'],['Quotient','The whole-number result of a division.','T1'],['Remainder','What is left over after a division.','T1'],['Unsigned number','A number stored without a sign, so it is never negative.','T1'],['Overflow','The answer needs more bits than there is room for.','T1'],
+ ['Logic gate','A part that takes bits in and gives one bit out.','T2'],['Truth table','A list of the output for every possible input.','T2'],['NOT','Flips its single input.','T2'],['AND','Gives 1 only when both inputs are 1.','T2'],['OR','Gives 1 when at least one input is 1.','T2'],['XOR','Gives 1 when the two inputs are different.','T2'],['NAND','Gives 0 only when both inputs are 1.','T2'],['NOR','Gives 1 only when both inputs are 0.','T2'],['Universal gate','A kind of gate that can build every other gate by itself.','T2'],
+ ['Boolean expression','A formula made of bits, AND, OR and NOT that describes a circuit.','T3'],['De Morgan\'s laws','The rules for moving a NOT across an AND or an OR.','T3'],['Half adder','A circuit that adds two bits.','T3'],['Full adder','A circuit that adds two bits and a carry in.','T3'],['Carry','The 1 passed to the next column on the left.','T3'],['Ripple-carry adder','A chain of full adders, each passing its carry to the next.','T3']];
+
+// Quiz: [topic, question, options or number, correct index or tolerance, explanation, hint]
+const BANK=[
+ ['T1','What is 10110₂ in decimal?',22,0,'16 + 4 + 2 = 22.','Write 16, 8, 4, 2, 1 above the digits.'],
+ ['T1','What is 45 in binary?',101101,0,'32 + 8 + 4 + 1 = 45.','Which is the biggest place value that fits into 45?'],
+ ['T1','Which of these numbers is odd?',['1010₂','1100₂','0111₂','1000₂'],2,'Its last bit is 1, so it includes the 1s place. It is 7.','Only one place value is an odd number.'],
+ ['T1','What is the largest unsigned number a byte can hold?',255,0,'2⁸ − 1 = 255.','A byte is eight bits. How many patterns is that, and where does counting start?'],
+ ['T1','You convert to binary by repeated division. In which order do you read the remainders?',['First to last','Last to first','Largest to smallest','Any order'],1,'The first remainder is the 1s place, so it goes on the right.','Which place value does the first remainder belong to?'],
+ ['T1','Which binary number is F₁₆?',['1111₂','1010₂','1110₂','10000₂'],0,'F is 15, and 8 + 4 + 2 + 1 = 15.','What number does F stand for?'],
+ ['T2','Which gate gives 1 only when its inputs are different?',['AND','OR','NOR','XOR'],3,'XOR means one or the other, but not both.','Compare the rows 01 and 11 for each gate.'],
+ ['T2','A = 1 and B = 1. Which gate gives 1?',['NAND','XOR','OR','NOR'],2,'OR needs at least one 1, and here there are two.','Work through each option with both inputs at 1.'],
+ ['T2','How many rows does a truth table with 4 inputs have?',16,0,'2⁴ = 16.','Each input doubles the number of rows.'],
+ ['T2','What do you get if you connect both inputs of a NAND gate to A?',['A','NOT A','Always 0','Always 1'],1,'A · A is A, and the NOT flips it.','Try A = 0, then A = 1.'],
+ ['T2','On how many rows of its truth table does a two-input NOR gate give 1?',1,0,'Only the row 00.','Start from OR and flip every output.'],
+ ['T3','¬(A + B) is the same as…',['¬A + ¬B','¬A · ¬B','A · B','¬A · B'],1,'De Morgan: split the NOT and swap OR for AND.','Two things change when the NOT is split up.'],
+ ['T3','Which gate makes the carry of a half adder?',['AND','OR','XOR','NOR'],0,'A carry is needed only for 1 + 1.','On which row of the table does 1-bit addition need a second digit?'],
+ ['T3','A full adder gets A = 1, B = 1 and carry in = 1. What are the carry out and the sum?',['0 and 1','1 and 0','1 and 1','0 and 0'],2,'1 + 1 + 1 = 3, which is 11₂.','Add the three bits, then write the total in binary.'],
+ ['T3','What is 1011₂ + 0110₂ in binary?',10001,0,'11 + 6 = 17, which is 10001₂.','Start from the right and keep track of each carry.'],
+ ['T3','How do you show that two Boolean expressions are equal?',['They use the same gates','They have the same length','Their truth tables match on every row','They match on the row 00'],2,'One row that differs is enough to prove they are not equal.','Think about what equal means for every possible input.']];
+// ==== END DATA ====
+
+// numeric practice: rows = [label, answer, tolerance, hint]. Wrong answers get the hint, never the number.
+function practice(id,rows,intro,noSave=false){BADGES.add(id);const sv=noSave?null:SAVE.inputs?.[id];
+  // typing clears the remembered check; Check remembers it so the ✅/❌ marks come back after a reload
+  const inputs=rows.map((r,i)=>h('input',{type:'number',step:'any',value:sv?.[i]??'','aria-label':r[0].replace(/<[^>]+>/g,''),oninput:()=>{if(!noSave){store('inputs',id,inputs.map(x=>x.value));store('checks',id,false)}}})),marks=rows.map(()=>h('span',{class:'small'}));
+  const run=()=>{let g=0;rows.forEach((r,i)=>{const v=parseFloat(inputs[i].value),ok=Math.abs(v-r[1])<=r[2];if(ok)g++;marks[i].innerHTML=ok?'✅':(isNaN(v)?'⬜ ':'❌ ')+r[3]});if(g===rows.length)win(id)};
+  const box=h('div',{},intro?h('p',{class:'small muted',html:intro}):null,
+    h('table',{class:'systbl'},...rows.map((r,i)=>h('tr',{},h('td',{style:'text-align:left',html:r[0]}),h('td',{},inputs[i]),h('td',{style:'text-align:left;max-width:460px'},marks[i])))),
+    h('div',{class:'row'},h('button',{class:'primary',onclick:()=>{if(!noSave)store('checks',id,true);run()}},'Check'),
+      h('button',{onclick:()=>rows.forEach((r,i)=>{if(!marks[i].querySelector('.muted'))marks[i].innerHTML+=` <span class="muted">(answer ${r[1]})</span>`})},'Reveal answers (spoiler)')));
+  markDone(box,id);if(!noSave&&SAVE.checks?.[id])run();
+  return box}
+
+// ================= small parts used by the levels =================
+// formulas: KaTeX is bundled in demo/katex, so the page works offline
+const tex=(src,display=true)=>{const el=h('span',{class:display?'tex tex-d':'tex'},src);if(window.katex)katex.render(src,el,{throwOnError:false,displayMode:display});return el};
+const svgBox=(w,hh,label,body,max=460)=>`<svg viewBox="0 0 ${w} ${hh}" class="net" style="max-width:${max}px" role="img" aria-label="${label}">${body}</svg>`;
+const txt=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="16" ${o}>${s}</text>`;
+const wire=(on,d)=>`<path d="${d}" fill="none" stroke="${on?'#39ff88':'#6a6a80'}" stroke-width="${on?3:2}"/>`;
+const dot=(on,x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${on?'#39ff88':'#6a6a80'}"/>`;
+// a gate symbol in a 70 × 70 box; two inputs at y + 15 and y + 55, output at y + 35
+function gateShape(g,x,y){const or='M0,0 Q22,35 0,70 Q45,70 70,35 Q45,0 0,0 Z',d={AND:'M0,0 H35 A35,35 0 0 1 35,70 H0 Z',OR:or,XOR:or,NOT:'M8,5 L70,35 L8,65 Z'}[{NAND:'AND',NOR:'OR'}[g]||g];
+ return`<g transform="translate(${x},${y})" fill="#2a0c1d" stroke="#ff7ac0" stroke-width="2"><path d="${d}"/>${g==='XOR'?'<path d="M-9,0 Q13,35 -9,70" fill="none"/>':''}${['NAND','NOR','NOT'].includes(g)?'<circle cx="76" cy="35" r="6"/>':''}</g>`+txt(x+(g==='NOT'?30:34),y+40,g,'text-anchor="middle" style="font-size:13px;font-weight:700"')}
+const bitBtn=(name,get,set)=>{const b=h('button',{type:'button',class:'bitbtn',onclick:()=>{set(1-get());paint()}}),paint=()=>{b.textContent=`${name} = ${get()}`;b.setAttribute('aria-pressed',!!get())};paint();return b};
+const truth=(heads,rows,hot)=>h('table',{class:'mdt tt'},h('tr',{},...heads.map(x=>h('th',{},x))),...rows.map((r,i)=>h('tr',{class:i===hot?'hot':null},...r.map(c=>h('td',{},String(c))))));
+// practice whose numbers are new each time; the numbers and answers are saved until you ask for new ones
+function freshPractice(id,intro){const F=FRESH[id],box=h('div');BADGES.add(id);markDone(box,id);
+ function render(){const v=SAVE.fresh?.[id]||F.make();if(!SAVE.fresh?.[id])(SAVE.fresh??={})[id]=v;
+  box.replaceChildren(practice(id,F.rows(v),intro),h('div',{class:'row'},h('button',{onclick:()=>{store('fresh',id,F.make());store('inputs',id,[]);store('checks',id,false);render();box.querySelector('input').focus()}},'🔀 New numbers')),model('Worked solution for these numbers (spoiler)',F.work(v)))}
+ render();return box}
+const why=t=>`<p>💡 <b>Why:</b> ${t}</p>`;
+
+// ---------------- 1. Binary numbers ----------------
+(function(){
+ let v=SAVE.ui?.bits??0,target=SAVE.ui?.target||rnd(20,250);
+ const out=h('div',{class:'stat'}),goal=h('p'),msg=h('div',{class:'msg',role:'status'}),row=h('div',{class:'bits',role:'group','aria-label':'Eight bits, most significant first'});
+ const btns=[7,6,5,4,3,2,1,0].map(i=>h('button',{type:'button',onclick:()=>{v^=1<<i;store('ui','bits',v);store('ui','target',target);paint();msg.className='msg';msg.textContent=v===target?'':`${places(v)||0} = ${v}. ${v<target?'You need more.':'That is too much.'}`;
+   if(v===target){msg.className='msg ok';msg.textContent=`Yes: ${places(v)} = ${v}.`;win('make-number')}}}));
+ row.append(...btns);
+ function paint(){btns.forEach((b,k)=>{const i=7-k,on=v>>i&1;b.innerHTML=`<small>${2**i}</small><b>${on}</b>`;b.setAttribute('aria-pressed',!!on);b.setAttribute('aria-label',`Place ${2**i}: ${on}`)});
+  goal.innerHTML=`Your target: <b>${target}</b>`;
+  out.replaceChildren(...[['Decimal',v],['Binary',bin(v,8)],['Hexadecimal',v.toString(16).toUpperCase().padStart(2,'0')]].map(([l,x])=>h('div',{},h('span',{class:'small muted'},l),h('b',{},String(x)))))}
+ paint();BADGES.add('make-number');
+ const lab=card(h('h2',{},'Level 1 · Binary numbers'),h('p',{},'Switch bits on and off. Each switch is worth the number above it, and the total is everything that is on.'),row,out,goal,msg,
+  h('div',{class:'row'},h('button',{onclick:()=>{let t;do{t=rnd(20,250)}while(t===target||t===v);target=t;store('ui','target',t);msg.textContent='';paint()}},'🔀 New target')));
+ markDone(row,'make-number');
+
+ const whyNum=t=>/₁₆/.test(t)?`${t} is a hex digit. Count on from 9: A, B, C and so on.`:/₂/.test(t)?`the 1s in ${t} sit under ${places(parseInt(t,2)).replace(/ \+ /g,', ')}.`:'this is a sum of place values. Add it up.';
+ let n=0;const same=sortGame({id:'same-number',hint:'add up the place values that have a 1 under them.',
+  prompt:'The same number can be written in many ways. Drag each chip to its value. One chip belongs nowhere, so leave it out.',
+  bins:[5,10,12].map(x=>({id:'b'+x,label:String(x),desc:`every way of writing the number ${x}.`})),
+  items:Object.entries(SAME_NUMBER).flatMap(([k,a])=>a.map(t=>({id:'s'+n++,t,bin:k==='none'?null:'b'+k,why:whyNum(t)}))),
+  explain:'<b>5</b>: 101₂, 0101₂, 4 + 1. <b>10</b>: 1010₂, 8 + 2, A₁₆. <b>12</b>: 1100₂, 8 + 4, C₁₆. The odd one out is 1011₂, which is 11. A zero in front changes nothing, just as 05 is still 5.'});
+
+ const order=reorderGame({id:'divide-order',prompt:'Put the steps for turning a decimal number into binary in order.',
+  items:['Divide the number by 2','Write down the remainder, 0 or 1','Use the quotient as the new number, and repeat until it is 0','Read the remainders from last to first','Check by adding up the place values'],
+  whys:['nothing can be written down until something has been divided.','the remainder comes out of a division, so a division has to come first.','repeating only makes sense once one full round is finished.','you need the complete list of remainders before you can read it.','there has to be a finished answer before you can check it.'],
+  explain:'Divide, note the remainder, repeat until the quotient is 0, read the remainders backwards, check.'});
+
+ // worked example, one step at a time
+ const steps=halve(13),stage=h('div'),say_=h('div',{class:'explain',role:'status'});let k=clamp(SAVE.ui?.worked|0,0,steps.length+1);
+ const next=h('button',{class:'primary',onclick:()=>{k=k>steps.length?0:k+1;store('ui','worked',k);draw()}});
+ const words=['Start with 13. Predict each step before you reveal it.',
+  '13 is odd, so one is left over. That remainder is the 1s place.','6 is even, so nothing is left over. The 2s place gets 0.','3 is odd again. This remainder is worth 4, because we have halved twice already.','1 ÷ 2 is 0 with 1 left over. The quotient is 0, so we stop.',
+  'The first remainder is the smallest place, so read from the bottom up: 1101₂. Check: 8 + 4 + 1 = 13.'];
+ function draw(){let s='';steps.forEach(([q,r,d],i)=>{const y=34+i*44,on=i<k;
+   s+=txt(20,y,on?`${d} ÷ 2 = ${q}`:i===k?`${d} ÷ 2 = ?`:'· · ·',on||i===k?'':'opacity=".4"')+(on?txt(116,y,'remainder')+`<rect x="215" y="${y-22}" width="32" height="32" rx="6" fill="#0b2a19" stroke="#39ff88"/>`+txt(231,y,r,'text-anchor="middle" style="font-weight:700"')+txt(258,y,`${2**i}s place`):'')});
+  if(k>steps.length)s+=`<path d="M205,172 V18 M199,28 L205,16 L211,28" fill="none" stroke="#ffd23f" stroke-width="2.5"/>`+[8,4,2,1].map((p,i)=>txt(105+i*50,212,p,'text-anchor="middle" opacity=".75"')+`<rect x="${87+i*50}" y="220" width="36" height="34" rx="6" fill="#2a2406" stroke="#ffd23f"/>`+txt(105+i*50,243,bin(13)[i],'text-anchor="middle" style="font-weight:700"')).join('');
+  stage.innerHTML=svgBox(360,264,'Repeated division of 13 by 2, '+Math.min(k,steps.length)+' of 4 steps shown',s);
+  say_.textContent=(k?'💡 ':'')+words[k];next.textContent=k>steps.length?'Start again':'Reveal next step'}
+ draw();
+
+ const qs=practice('notes-1-3',[
+  ['Question 1. Write 10110₂ in decimal.',22,0,'Not yet. Label the places 16, 8, 4, 2, 1 and add only those with a 1 under them.'],
+  ['Question 2. Write 45 in binary.',101101,0,'Not yet. Keep halving until the quotient is 0, then read the remainders from last to first.'],
+  ['Question 3. Add 1011₂ and 0110₂. Give the answer in binary.',10001,0,'Not yet. Work from the right. More than one column carries.'],
+  ['Question 3, second part. Does the answer fit in four bits? Type 1 for yes or 0 for no.',0,0,'Not yet. Count the digits in your answer.']]);
+ P_('binary').append(lab,card(h('h3',{},'Same number, different clothes'),same),card(h('h3',{},'Decimal to binary, step by step'),order),
+  card(h('h3',{},'Worked example: 13 in binary'),stage,say_,h('div',{class:'row'},next)),
+  card(h('h3',{},'Questions from the notes'),...refs('Questions 1 to 3'),qs,
+   model('Question 1: model answer','<p>10110₂ = 16 + 4 + 2 = <b>22</b>.</p>'+why('only the places with a 1 count: 16, 4 and 2.')),
+   model('Question 2: model answer',`<p>${halve(45).map(([q,r,d])=>`${d} ÷ 2 = ${q} r ${r}`).join(', ')}.</p><p>Read backwards: <b>101101₂</b>. Check: 32 + 8 + 4 + 1 = 45.</p>`+why('each division peels off the smallest place that is left.')),
+   model('Question 3: model answer','<pre>carry  1 1 1 0\n         1 0 1 1   (11)\n     +   0 1 1 0   ( 6)\n     -----------\n       1 0 0 0 1   (17)</pre><p>The answer has five digits, so it does <b>not</b> fit in four bits.</p>'+why('four bits stop at 15, and 11 + 6 is 17. That is overflow.'))),
+  card(h('h3',{},'Practice with fresh numbers'),freshPractice('fresh-binary','Type binary answers as plain digits, for example 1011.')));
+})();
+
+// ---------------- 2. Logic gates ----------------
+(function(){
+ let g=SAVE.ui?.gate in GATE?SAVE.ui.gate:'AND',a=1,b=0;
+ const pic=h('div'),tt=h('div'),line=h('p',{role:'status'}),inputs=h('div',{class:'row'});
+ const picks=h('div',{class:'row',role:'group','aria-label':'Gate'},...Object.keys(GATE).map(n=>h('button',{type:'button','data-g':n,onclick:()=>{g=n;store('ui','gate',n);draw()}},n)));
+ inputs.append(bitBtn('A',()=>a,x=>{a=x;draw()}),bitBtn('B',()=>b,x=>{b=x;draw()}));
+ function draw(){const not=g==='NOT',y=GATE[g](a,b),bub=['NAND','NOR','NOT'].includes(g);inputs.children[1].hidden=not;
+  picks.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===g));
+  pic.innerHTML=svgBox(360,130,`${g} gate, output ${y}`,(not?wire(a,'M60,65 H150')+txt(20,71,'A='+a):wire(a,'M60,45 H150')+wire(b,'M60,85 H150')+txt(20,51,'A='+a)+txt(20,91,'B='+b))+wire(y,`M${bub?222:210},65 H280`)+gateShape(g,140,30)+`<circle cx="298" cy="65" r="18" fill="${y?'#39ff88':'#18181f'}" stroke="${y?'#39ff88':'#6a6a80'}" stroke-width="2"/><text x="298" y="71" font-size="16" text-anchor="middle" style="font-weight:700;fill:${y?'#000':'#f3f3f7'}">${y}</text>`);
+  line.innerHTML=`<b>${g}</b> ${RULE[g]}`;
+  tt.replaceChildren(not?truth(['A','NOT A'],[[0,1],[1,0]],a):truth(['A','B',`A ${g} B`],ROWS.map(r=>[...r,GATE[g](...r)]),a*2+b))}
+ draw();
+ const fill=sortGame({id:'gate-rows',clone:true,
+  prompt:'<b>Question 4.</b> Complete the truth tables of AND, OR, XOR, NAND and NOR. Drag every input row that makes the gate give 1 into its box. A row can go in several boxes.',
+  bins:G2.map(n=>({id:n,label:`${n} gives 1`,answer:ROWS.filter(r=>GATE[n](...r)).map(r=>r.join('')),desc:`make the ${n} gate give 1. ${n} ${RULE[n]}`,hint:`Remember: ${n} ${RULE[n]}`})),
+  items:ROWS.map(r=>({id:r.join(''),t:`A=${r[0]} B=${r[1]}`,why:['both inputs are 0.','exactly one input is 1.','both inputs are 1.'][r[0]+r[1]]})),
+  explain:'AND: 11. OR: 01, 10 and 11. XOR: 01 and 10. NAND: 00, 01 and 10. NOR: 00. NAND and NOR are the exact opposites of AND and OR.'});
+ const rules=sortGame({id:'gate-names',hint:'try the rows 00, 01 and 11 in your head and see which description fits.',prompt:'Which gate is it? Drag each name to its description.',
+  bins:[['AND','Both must be 1'],['OR','One 1 is enough'],['XOR','The inputs must be different'],['NAND','Anything except two 1s'],['NOR','Nothing may be 1'],['NOT','Just flips one input']].map(([id,label])=>({id,label,cap:1,desc:`the output is 1 under this rule: ${label.toLowerCase()}.`})),
+  items:[['AND','it stays 0 if either input is 0.'],['OR','a single 1 is enough for it, and two 1s are fine as well.'],['XOR','two 1s give 0 here, which sets it apart from OR.'],['NAND','it is an AND with the output flipped.'],['NOR','it is an OR with the output flipped.'],['NOT','it is the only gate here with a single input.']].map(([t,w])=>({id:'g'+t,t,bin:t,why:w})),
+  explain:'AND: both must be 1. OR: one 1 is enough. XOR: the inputs must be different. NAND: anything except two 1s. NOR: nothing may be 1. NOT: flips one input.'});
+ P_('gates').append(card(h('h2',{},'Level 2 · Logic gates'),h('p',{},'Pick a gate, then flip its inputs. Bright green wires carry a 1.'),picks,inputs,h('div',{class:'g2'},pic,h('div',{},line,tt))),
+  card(h('h3',{},'Name the gate'),rules),
+  card(h('h3',{},'Fill the truth tables'),...refs('Question 4'),fill,
+   model('Question 4: model answer',`<table><tr><th>A</th><th>B</th>${G2.map(n=>`<th>${n}</th>`).join('')}</tr>${ROWS.map(r=>`<tr>${[...r,...G2.map(n=>GATE[n](...r))].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`+why('NAND and NOR are AND and OR with every output flipped, so you only need to learn three columns.'))),
+  card(h('h3',{},'Practice with fresh numbers'),freshPractice('fresh-gates','Each answer is a number.')));
+})();
+
+// ---------------- 3. Putting gates together ----------------
+(function(){
+ let n=0;const eq=sortGame({id:'equal-expr',hint:'try A = 0, B = 0 and then A = 1, B = 1. That rules out most of the boxes.',
+  prompt:'Two expressions are equal when their truth tables match. Drag each chip to the expression it equals. One chip matches none of them, so leave it out.',
+  bins:Object.keys(EQUAL).filter(k=>k!=='none').map((k,i)=>({id:'e'+i,label:`<span class="mono" style="color:#fff;font-size:15px">${k}</span>`,desc:`its outputs for the rows 00, 01, 10, 11 are ${table(EXPR[k])}.`})),
+  items:Object.entries(EQUAL).flatMap(([k,a],i)=>a.map(t=>({id:'x'+n++,t:`<span class="mono">${t}</span>`,bin:k==='none'?null:'e'+i,hint:'work out its four outputs, then compare them with the boxes.',why:`its outputs for the rows 00, 01, 10, 11 are ${table(EXPR[t])}.`}))),
+  explain:'¬(A · B) = ¬A + ¬B = A NAND B. ¬(A + B) = ¬A · ¬B = A NOR B. A ⊕ B = A · ¬B + ¬A · B. A = A · A = A + 0 = A + A · B. The odd one out, A + ¬A, is always 1.'});
+ // the half adder: slots before it is solved, live wires afterwards
+ let a=1,b=1;const pic=h('div'),line=h('p',{role:'status'});
+ const parts=sortGame({id:'half-adder',hint:'write out 0 + 0, 0 + 1, 1 + 0 and 1 + 1 as two binary digits, then look at each column on its own.',
+  prompt:'<b>Question 6.</b> Which gates make the sum and the carry of a half adder? Drag one gate into each slot. Two gates are spare.',
+  bins:[{id:'S',label:'Slot 1: makes the sum S',cap:1,desc:'the right-hand digit of A + B.'},{id:'C',label:'Slot 2: makes the carry C',cap:1,desc:'the left-hand digit of A + B.'}],
+  items:[['XOR','S'],['AND','C'],['OR',null],['NAND',null]].map(([t,s])=>({id:t,t,bin:s,why:`${t} ${RULE[t]}`})),
+  explain:'The sum comes from XOR and the carry comes from AND.'});
+ function draw(){const done=!!P['half-adder'],s=a^b,c=a&b,slot=(y,k)=>`<rect x="190" y="${y}" width="70" height="70" rx="10" fill="#18181f" stroke="#ffd23f" stroke-width="2" stroke-dasharray="5 4"/>`+txt(225,y+41,'Slot '+k,'text-anchor="middle"');
+  pic.innerHTML=svgBox(360,225,done?`Half adder: ${a} + ${b} gives carry ${c}, sum ${s}`:'Half adder with two empty gate slots',
+   wire(a,'M60,45 H200')+wire(b,'M60,85 H200')+wire(a,'M130,45 V150 H200')+wire(b,'M95,85 V190 H200')+dot(a,130,45)+dot(b,95,85)+txt(18,51,'A='+a)+txt(18,91,'B='+b)
+   +wire(done&&s,'M260,65 H300')+wire(done&&c,'M260,170 H300')+txt(308,71,done?'S='+s:'S')+txt(308,176,done?'C='+c:'C')+(done?gateShape('XOR',190,30)+gateShape('AND',190,135):slot(30,1)+slot(135,2)));
+  line.textContent=done?`${a} + ${b} = ${a+b}, written ${c}${s} in binary: carry ${c}, sum ${s}.`:'Solve the puzzle to switch the circuit on.'}
+ draw();let was=P['half-adder'];ON_PROGRESS.push(()=>{if(P['half-adder']!==was){was=P['half-adder'];draw()}});
+ P_('circuits').append(card(h('h2',{},'Level 3 · Putting gates together'),h('p',{},'A few gates are enough to add numbers. First, find expressions that do the same job.'),eq,
+   model('Question 5: use a truth table to show that ¬(A · B) = ¬A + ¬B',`<table><tr><th>A</th><th>B</th><th>A · B</th><th>¬(A · B)</th><th>¬A</th><th>¬B</th><th>¬A + ¬B</th></tr>${ROWS.map(([x,y])=>`<tr>${[x,y,x&y,1-(x&y),1-x,1-y,(1-x)|(1-y)].map(z=>`<td>${z}</td>`).join('')}</tr>`).join('')}</table><p>The fourth and last columns match on every row, so the two expressions are equal.</p>`+why('"not both" is the same as "at least one is missing".'))),
+  card(h('h3',{},'Build a half adder'),...refs('Question 6'),h('div',{class:'g2'},h('div',{},pic,h('div',{class:'row'},bitBtn('A',()=>a,x=>{a=x;draw()}),bitBtn('B',()=>b,x=>{b=x;draw()})),line),parts),
+   model('Question 6: model answer','<table><tr><th>A</th><th>B</th><th>A + B in binary</th><th>Carry</th><th>Sum</th></tr>'+ROWS.map(([x,y])=>`<tr><td>${x}</td><td>${y}</td><td>${bin(x+y,2)}</td><td>${x&y}</td><td>${x^y}</td></tr>`).join('')+'</table><p>The sum column is <b>XOR</b> and the carry column is <b>AND</b>.</p>'+why('only 1 + 1 needs a second digit, and that is the one row where AND gives 1.'))),
+  card(h('h3',{},'Practice with fresh numbers'),h('p',{},'A full adder adds three bits: A, B and the carry from the column on its right.'),freshPractice('fresh-adder','Type binary answers as plain digits, for example 1011.')));
+})();
+
+// ---------------- Formulas ----------------
+(function(){
+ const search=h('input',{type:'search',id:'fsearch',placeholder:'Filter formulas… (press / or Ctrl+F)','aria-label':'Filter formulas',style:'width:min(420px,100%)'});
+ const cards=h('div',{class:'fcards'},...FORMULAS.map(([g,n,f,note])=>h('div',{class:'fcard','data-s':(g+n+f+note).toLowerCase()},h('h4',{},g),h('b',{},n),h('div',{class:'f'},tex(f)),h('code',{class:'texsrc'},f),h('div',{class:'small muted'},note))));
+ search.addEventListener('input',()=>{const q=search.value.toLowerCase();cards.childNodes.forEach(c=>c.hidden=!c.dataset.s.includes(q))});
+ const pickF=['Place value','Number of values','Largest value','De Morgan (AND)','Half adder sum','Half adder carry'].map(n=>FORMULAS.find(f=>f[1]===n));
+ P_('formulas').append(card(h('h2',{},'📐 Formula sheet'),search),cards,h('div',{style:'height:16px'}),
+  card(h('h3',{},'Formula match'),sortGame({id:'formula-match',prompt:'Drag each name onto its formula.',hint:'look for the signature: a sum over places, a power of 2, a bar over an AND.',
+   bins:pickF.map((f,i)=>({id:'f'+i,label:tex(f[2],false).innerHTML,cap:1,desc:f[3]})),items:pickF.map((f,i)=>({id:'n'+i,t:f[1],bin:'f'+i,why:f[3]}))})));
+})();
+
+// ---------------- Quiz ----------------
+(function(){
+ const fSel=h('select',{'aria-label':'Topic'},...[['all','All topics'],...Object.entries(TOPIC)].map(([v,t])=>h('option',{value:v},t)));
+ const box=h('div');let Q=[],qi=0,score=0,done=false;
+ // which questions you have answered correctly at least once (BANK indices), synced with the rest of your progress
+ const right=()=>new Set(SAVE.quizRight?.v||[]);
+ const inSet=(q,f)=>f==='all'||q[0]===f;
+ const onlyLeft=h('input',{type:'checkbox',checked:!!SAVE.ui?.quizLeft,onchange:e=>store('ui','quizLeft',e.target.checked)});
+ const tally=h('p',{class:'small muted'});
+ function updTally(){const f=fSel.value,all=BANK.map((q,i)=>i).filter(i=>inSet(BANK[i],f)),r=right(),got=all.filter(i=>r.has(i)).length;
+  tally.textContent=`You've got ${got} of ${all.length} questions in this set right at least once · ${all.length-got} left.`}
+ fSel.addEventListener('change',updTally);
+ ON_PROGRESS.push(()=>[...fSel.options].forEach(o=>o.textContent=(P['quiz-'+o.value]?'✅ ':'')+o.textContent.replace(/^✅ /,'')));
+ function start(user=true){const f=fSel.value,r=right();let pool=BANK.filter(q=>inSet(q,f));
+  if(onlyLeft.checked){const left=pool.filter(q=>!r.has(BANK.indexOf(q)));if(left.length)pool=left;else toast('You\'ve got every question in this set right. Showing them all.')}
+  Q=shuffle(pool);qi=0;score=0;if(user)keepQ(0);updTally();show()}
+ // the quiz position is saved as BANK indices, so it survives reloads and syncs between devices
+ const keepQ=at=>store('quiz','v',{f:fSel.value,order:Q.map(q=>BANK.indexOf(q)),qi:at,score});
+ function show(){done=false;if(qi>=Q.length){const pct=Math.round(score/Q.length*100);box.replaceChildren(h('h3',{},`Finished: ${score}/${Q.length} (${pct}%)`),h('p',{},pct>=80?'🏆 You know this set well!':'Review the levels for the ones you missed, then try again.'),h('button',{class:'primary',onclick:start},'Play again'));if(pct>=80)win('quiz-'+fSel.value);return}
+  const [ref,q,opts,a,ex]=Q[qi],fb=h('div',{class:'msg',role:'status'}),next=h('button',{class:'primary',hidden:true,onclick:()=>{qi++;show()}},'Next ▶');
+  const finish=(ok,ans)=>{if(done)return;done=true;if(ok){score++;const r=right();if(!r.has(BANK.indexOf(Q[qi]))){r.add(BANK.indexOf(Q[qi]));store('quizRight','v',[...r]);updTally()}}keepQ(qi+1);fb.className='msg '+(ok?'ok':'bad');fb.innerHTML=(ok?'✅ Correct. ':`❌ Answer: <b>${ans}</b>. `)+(ex||'');next.hidden=false;next.focus()};
+  let body;
+  if(Array.isArray(opts))body=h('div',{},...opts.map((o,i)=>h('button',{class:'qopt',onclick:e=>{if(done)return;box.querySelectorAll('.qopt').forEach((b,j)=>{if(j===a)b.classList.add('ok')});if(i!==a)e.target.classList.add('bad');finish(i===a,opts[a])}},`${i+1}. ${o}`)));
+  else{const inp=h('input',{type:'number',step:'any','aria-label':'Your answer',onkeydown:e=>{if(e.key==='Enter')go()}});const go=()=>{const v=parseFloat(inp.value);if(isNaN(v)||done)return;finish(Math.abs(v-opts)<=a+1e-9,opts)};body=h('div',{class:'row'},inp,h('button',{onclick:go},'Submit'));setTimeout(()=>inp.focus())}
+  const hintEl=h('div',{class:'hintbox',hidden:true},'💡 '+(Q[qi][5]||'Re-read the question slowly: which concept is it testing?'));
+  const gotBefore=right().has(BANK.indexOf(Q[qi]));
+  box.replaceChildren(h('div',{class:'row'},h('span',{class:'ref'},TOPIC[ref]),h('span',{class:'muted small'},`Question ${qi+1} of ${Q.length} · score ${score}`),gotBefore?h('span',{class:'small',style:'color:var(--ok)'},'✅ you\'ve got this one right before'):null),h('p',{style:'font-size:17px'},q),body,
+   h('div',{class:'row'},h('button',{onclick:()=>hintEl.hidden=false},'💡 Hint')),hintEl,fb,next)}
+ box.addEventListener('keydown',e=>{if(done||!/^[1-4]$/.test(e.key)||e.target.matches('input'))return;box.querySelectorAll('.qopt')[+e.key-1]?.click()});
+ ['all',...Object.keys(TOPIC)].forEach(f=>BADGES.add('quiz-'+f));
+ P_('quiz').append(card(h('h2',{},'🎯 Quiz'),h('p',{class:'muted'},`${BANK.length} questions across the three topics. Score 80% or more on a set to earn its badge. Number keys 1–4 answer multiple choice.`),h('div',{class:'row'},fSel,h('button',{class:'primary',onclick:()=>start()},'Start / restart'),h('label',{class:'small'},onlyLeft,' Only questions I haven\'t got right yet')),tally),card(box));
+ markDone(fSel,'quiz-all');
+ const sq=SAVE.quiz?.v;
+ if(sq&&Array.isArray(sq.order)&&sq.order.every(i=>BANK[i])){fSel.value=sq.f;Q=sq.order.map(i=>BANK[i]);qi=sq.qi|0;score=sq.score|0;updTally();show()}else start(false);
+})();
+
+// ---------------- Glossary ----------------
+(function(){
+ const search=h('input',{type:'search',id:'gsearch',placeholder:`Search ${GLOSS.length} terms… (press / or Ctrl+F)`,'aria-label':'Search glossary',style:'width:min(420px,100%)'});
+ const groups=Object.keys(TOPIC).map(k=>[k,GLOSS.filter(g=>g[2]===k)]).filter(([,a])=>a.length);
+ const list=h('div',{},...groups.map(([k,a])=>h('div',{class:'card gl'},h('h3',{},TOPIC[k]),h('dl',{class:'fcards'},...a.map(([t,d])=>h('div',{class:'fcard','data-s':(t+' '+d).toLowerCase()},h('b',{},t),h('div',{class:'small'},d)))))));
+ search.addEventListener('input',()=>{const q=search.value.toLowerCase();list.querySelectorAll('.fcard').forEach(c=>c.hidden=!c.dataset.s.includes(q));list.querySelectorAll('.gl').forEach(g=>g.hidden=![...g.querySelectorAll('.fcard')].some(c=>!c.hidden))});
+ const gameBox=h('div');
+ function round(){const picks=shuffle(GLOSS).slice(0,6);gameBox.replaceChildren(sortGame({id:'glossary-match',noSave:true,hint:'read its definition in the glossary below, then find the box that says the same thing in other words.',
+   bins:picks.map((g,i)=>({id:'d'+i,label:`<span style="color:#fff;font-weight:400">${g[1]}</span>`,cap:1,desc:`this definition belongs to a term from ${TOPIC[g[2]]}.`})),items:picks.map((g,i)=>({id:'t'+i,t:g[0],bin:'d'+i,why:g[1]}))}),h('button',{onclick:round},'🔀 New round (6 new terms)'))}
+ round();
+ P_('glossary').append(card(h('h2',{},'📖 Glossary'),h('p',{class:'muted'},`Every technical term from the notes (${GLOSS.length} terms), grouped by topic.`),search),
+  card(h('h3',{},'Term match: drag each term onto its definition'),gameBox),list);
+})();
+
+// ---------------- Settings ----------------
+(function(){
+ const file=h('input',{type:'file',accept:'.json,application/json',hidden:true,onchange:async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!s||typeof s!=='object'||!s.badges)throw 0;
+   if(!confirm('Replace the progress here with this file?'))return;SAVE=s;clearTimeout(saveT);localStorage.setItem(SAVE_KEY,JSON.stringify(s));location.reload()}catch{toast('That is not a Bit Builder progress file')}finally{e.target.value=''}}});
+ const dl=()=>{const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(SAVE)],{type:'application/json'})),download:'bit-builder-progress.json'});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ P_('settings').append(card(h('h2',{},'⚙️ Settings'),h('h3',{},'Progress'),h('p',{},'Badges, answers, chip positions and your place in the quiz are saved in this browser. Nothing is sent anywhere.'),
+   h('div',{class:'row'},h('button',{onclick:dl},'⬇️ Download my progress'),h('button',{onclick:()=>file.click()},'⬆️ Load progress from a file'),file,h('button',{onclick:resetAll},'🗑 Reset all progress'))),
+  card(h('h3',{},'🤖 AI tutor: not available in this demo'),h('p',{},'A game built with the full template has a chat tutor that has read your notes, can see your work on the current level and guides you with hints. It needs an AI key, either yours or one kept on a server, so it is left out here.')));
+})();
+
+// ================= Guide panels: what you're looking at + hints (never the answers) =================
+const GUIDES={
+ binary:{look:['<b>Bit switches</b>: press a switch to turn its place value on. Try to reach the target.','<b>Drag games</b>: chips start in the dark box and go into the dashed boxes. <b>Check</b> explains every wrong chip.','<b>Worked example</b>: reveals one step at a time. Below it are the questions from the notes, and practice with new numbers.'],hints:['Start with the biggest place value that still fits into your number.','Subtract it, then ask the same question about what is left.','If the number is odd, the last bit has to be 1.']},
+ gates:{look:['<b>Gate explorer</b>: pick a gate and flip A and B. The matching truth table row lights up.','<b>Fill the truth tables</b>: chips are copied, so one input row can go into several boxes.'],hints:['Go through the four rows in the same order every time: 00, 01, 10, 11.','For NAND and NOR, work out AND or OR first, then flip the result.','XOR and OR differ on only one row. Find it.']},
+ circuits:{look:['<b>Matching expressions</b>: · is AND, + is OR, ⊕ is XOR and ¬ is NOT.','<b>Half adder</b>: put a gate in each slot. Once it is right, the circuit switches on and you can flip A and B.'],hints:['When you split a NOT over a bracket, two things change.','For the adder, write each result as two binary digits.','A full adder only cares how many of its three inputs are 1.']},
+ formulas:{look:['Every formula from the notes with its LaTeX source. Type in the box to filter.','The match game asks you to drag names onto formulas.'],hints:['A bar over something means NOT.','Σ means a sum, so look for the name that involves adding.']},
+ glossary:{look:[`All ${GLOSS.length} terms from the notes, with a search box.`,'Term match deals six random terms per round.'],hints:['If two definitions look alike, look for the one word that differs.']},
+ quiz:{look:['One question at a time. Pick a topic, or play them all. Number keys 1 to 4 answer multiple choice.'],hints:['Use the 💡 Hint on a question before guessing.']}};
+const CONCEPTS={
+ binary:[['Bit','A switch that is either off (0) or on (1).'],['Place value','Each switch is worth double the one on its right.'],['Remainder','The bit that is left over when you halve a number.'],['Hexadecimal','A short way to write four bits as one digit.'],['Overflow','The answer is too big for the space you have.']],
+ gates:[['Logic gate','A tiny machine: bits go in and one bit comes out.'],['Truth table','A list of every possible input and what comes out.'],['NAND and NOR','AND and OR with the answer flipped.'],['XOR','One or the other, but not both.'],['Universal gate','One kind of gate that can build all the others.']],
+ circuits:[['Boolean expression','A circuit written as a formula.'],['De Morgan','"Not both" means "at least one is missing".'],['Half adder','Adds two bits: XOR for the sum, AND for the carry.'],['Full adder','Adds two bits plus the carry from the column before.'],['Ripple-carry adder','Many full adders in a row, passing the carry along.']]};
+const conceptTable=rows=>h('details',{class:'card'},h('summary',{style:'cursor:pointer;color:var(--acc);font-weight:600'},'📋 Key concepts in plain words'),
+ h('table',{class:'mdt concepts'},h('tr',{},h('th',{},'Concept'),h('th',{},'Simple explanation')),...rows.map(([c,e])=>h('tr',{},h('td',{},c),h('td',{},e)))));
+Object.entries(GUIDES).forEach(([id,g])=>{const hs=h('ol',{class:'hints'});let k=0;
+ const btn=h('button',{onclick:()=>{if(k<g.hints.length)hs.append(h('li',{html:g.hints[k++]}));btn.textContent=k<g.hints.length?`💡 Another hint (${k}/${g.hints.length})`:'💡 That\'s all the hints!'}},`💡 Give me a hint (0/${g.hints.length})`);
+ P_(id).prepend(h('details',{class:'guide'},h('summary',{},'🧭 Guide: what am I looking at?'),h('ul',{},...g.look.map(x=>h('li',{html:x}))),h('div',{class:'row'},btn),hs));
+ if(CONCEPTS[id])P_(id).querySelector('details.guide').after(conceptTable(CONCEPTS[id]))});
+
+// ---------------- Start / coverage ----------------
+(function(){
+ const COV=[['Topic 1','Bits, place values, both conversions, hexadecimal, adding, overflow','binary'],['Questions 1 to 3','Conversions and a sum that overflows','binary'],
+  ['Topic 2','NOT, AND, OR, XOR, NAND, NOR, truth tables, universal gates','gates'],['Question 4','Truth tables of five gates','gates'],
+  ['Topic 3','Equal expressions, De Morgan, half adder, full adder','circuits'],['Questions 5 and 6','De Morgan by truth table, half adder gates','circuits'],
+  ['All','Every formula, and a match game','formulas'],['All',`All ${GLOSS.length} technical terms, and a match game`,'glossary'],['All',`${BANK.length} questions with hints`,'quiz']];
+ P_('start').append(card(h('h2',{},'Bit Builder'),h('p',{},'Learn binary numbers and logic gates by playing: flip bits, drag chips, fill truth tables and build a circuit that adds. Wrong answers tell you why, and hints never give the answer away.'),
+   h('div',{class:'row'},h('button',{class:'primary',onclick:()=>show('binary',true)},'▶ Start Level 1'),h('button',{onclick:()=>show('quiz',true)},'Go to the quiz')),
+   h('p',{class:'small muted'},'Drag with a mouse or a finger. On a keyboard: Tab to a chip, Enter to pick it up, Tab to a box, Enter to drop. Esc cancels, or comes back here.')),
+  card(h('h3',{},'About this demo'),h('p',{},'This is a small sample of what the study guide skill builds: one page of notes went in, and this game came out. The notes were written for the demo. The AI tutor needs a key, so it is not included, and your progress stays in this browser.'),
+   h('details',{},h('summary',{},'📝 Read the notes it was made from'),h('pre',{class:'notes'},$('#syllabus').textContent.trim()))),
+  card(h('h3',{},'What the notes cover and where to practise it'),h('table',{class:'cov'},h('tr',{},h('th',{},'Notes'),h('th',{},'Content'),h('th',{},'Level')),...COV.map(([r,t,l])=>h('tr',{},h('td',{},r),h('td',{},t),h('td',{},h('button',{class:'small',onclick:()=>show(l,true)},TABS.find(x=>x.id===l).t)))))));
+})();
+
+// ---------------- global keys ----------------
+document.addEventListener('keydown',e=>{
+ const typing=e.target.matches('input:not([type=checkbox]):not([type=range]),textarea,select,[contenteditable]');
+ if(e.key==='Escape'){
+  if(D){if(D.started)endDrag();else D=null;e.preventDefault();return}
+  if(R){R.cancel();e.preventDefault();return}
+  if(picked){unpick();say('Cancelled');return}
+  if(typing){e.target.blur();return}
+  const open=document.querySelector('[role=tabpanel].on details[open]');if(open&&open.contains(document.activeElement)){open.open=false;open.querySelector('summary').focus();return}
+  if(cur!=='start')show('start',true);return}
+ if(!typing&&(cur==='formulas'||cur==='glossary')&&(e.key==='/'||(e.ctrlKey&&e.key.toLowerCase()==='f'))){e.preventDefault();$(cur==='formulas'?'#fsearch':'#gsearch').focus()}
+});
+
+TOTAL_BADGES=BADGES.size;
+const tabOf={binary:['make-number','same-number','divide-order','notes-1-3','fresh-binary'],gates:['gate-names','gate-rows','fresh-gates'],circuits:['equal-expr','half-adder','fresh-adder'],formulas:['formula-match'],glossary:['glossary-match'],quiz:['quiz-all']};
+TABS.forEach(t=>t.badges=tabOf[t.id]||null);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id!==cur&&TABS.some(t=>t.id===id))show(id)});
+updXP();show(TABS.some(t=>'#'+t.id===location.hash)?location.hash.slice(1):'start');
+</script>
+</body>
+</html>

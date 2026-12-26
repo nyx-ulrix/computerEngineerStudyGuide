@@ -173,6 +173,7 @@ skill/
   scripts/build_syllabus.py     embeds PDF text and figures
   server/                       optional Node server and its tests
 docs/                           documentation and screenshots
+demo/                           a small sample game, its notes and an answer check
 install.ps1                     links the skill on Windows
 CLAUDE.md                       rules for working on this repo
 ```
